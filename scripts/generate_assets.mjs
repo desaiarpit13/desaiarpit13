@@ -12,6 +12,135 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(__dirname, "..", "assets");
 mkdirSync(OUT_DIR, { recursive: true });
 
+const USERNAME = "desaiarpit13";
+const IS_LIVE = process.argv.includes("--live") || Boolean(process.env.GITHUB_TOKEN);
+
+// Verified fallback snapshot (used when running offline without --live)
+const FALLBACK_DATA = {
+  repoCount: 5,
+  totalStars: 4,
+  totalBytes: 1709525,
+  memberSince: "Jul 2025",
+  syncedLabel: "SNAPSHOT",
+  istMinutes: 17 * 60 + 20, // aesthetic default if offline
+  year: 2026,
+  repoStars: {
+    seizurelense: 1,
+    jarvis: 1,
+    dacctries: 1,
+    breatheos: 0,
+    orbitalwall: 1,
+  },
+  langs: [
+    { name: "Python", pct: 73.9, color: "#ff642e" },
+    { name: "TypeScript", pct: 9.5, color: "#d4d4d8" },
+    { name: "JavaScript", pct: 6.5, color: "#a1a1aa" },
+    { name: "C++", pct: 5.9, color: "#71717a" },
+    { name: "C# / HTML / C / CSS", pct: 4.1, color: "#4a4a55" },
+  ],
+};
+
+const LANG_RAMPS = ["#ff642e", "#d4d4d8", "#a1a1aa", "#71717a", "#4a4a55"];
+
+function getIstNow() {
+  const now = new Date();
+  const istMs = now.getTime() + 5.5 * 60 * 60 * 1000;
+  const d = new Date(istMs);
+  const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  return {
+    minutes: d.getUTCHours() * 60 + d.getUTCMinutes(),
+    year: d.getUTCFullYear(),
+    stamp: `LIVE · ${String(d.getUTCDate()).padStart(2, "0")} ${months[d.getUTCMonth()]}`,
+  };
+}
+
+function formatBytesMB(bytes) {
+  if (bytes >= 1_000_000) return `${(bytes / 1_000_000).toFixed(2)} MB`;
+  if (bytes >= 1_000) return `${(bytes / 1_000).toFixed(1)} KB`;
+  return `${bytes} B`;
+}
+
+async function fetchLiveData() {
+  const headers = {
+    "User-Agent": `${USERNAME}-profile-generator`,
+    Accept: "application/vnd.github+json",
+  };
+  if (process.env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+
+  const getJson = async (url) => {
+    const res = await fetch(url, { headers, signal: AbortSignal.timeout(15_000) });
+    if (!res.ok) throw new Error(`GitHub API ${res.status} for ${url}`);
+    return res.json();
+  };
+
+  const [user, repos] = await Promise.all([
+    getJson(`https://api.github.com/users/${USERNAME}`),
+    getJson(`https://api.github.com/users/${USERNAME}/repos?per_page=100&type=owner`),
+  ]);
+
+  const ownRepos = repos.filter((r) => !r.fork);
+  const projectRepos = ownRepos.filter((r) => r.name.toLowerCase() !== USERNAME.toLowerCase());
+
+  const repoStars = {};
+  let totalStars = 0;
+  for (const r of ownRepos) {
+    const s = r.stargazers_count || 0;
+    repoStars[r.name.toLowerCase()] = s;
+    totalStars += s;
+  }
+
+  // Exact byte-weighted language totals across non-fork project repos
+  const langMaps = await Promise.all(projectRepos.map((r) => getJson(r.languages_url)));
+  const langTotals = {};
+  let totalBytes = 0;
+  for (const m of langMaps) {
+    for (const [lang, bytes] of Object.entries(m)) {
+      if (lang === "Shell") continue; // exclude tiny helper scripts to stay clean
+      langTotals[lang] = (langTotals[lang] || 0) + bytes;
+      totalBytes += bytes;
+    }
+  }
+
+  const sorted = Object.entries(langTotals).sort((a, b) => b[1] - a[1]);
+  const top4 = sorted.slice(0, 4).map(([name, bytes], i) => ({
+    name,
+    pct: totalBytes ? (bytes / totalBytes) * 100 : 0,
+    color: LANG_RAMPS[i],
+  }));
+  const rest = sorted.slice(4);
+  if (rest.length > 0 && totalBytes > 0) {
+    const restBytes = rest.reduce((s, [, b]) => s + b, 0);
+    const label =
+      rest.length <= 4
+        ? rest.map(([n]) => n).join(" / ")
+        : `${rest.slice(0, 3).map(([n]) => n).join(" / ")} / +${rest.length - 3}`;
+    top4.push({
+      name: label,
+      pct: (restBytes / totalBytes) * 100,
+      color: LANG_RAMPS[4],
+    });
+  }
+
+  const created = new Date(user.created_at);
+  const shortMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const memberSince = `${shortMonths[created.getUTCMonth()]} ${created.getUTCFullYear()}`;
+  const ist = getIstNow();
+
+  return {
+    repoCount: projectRepos.length,
+    totalStars,
+    totalBytes,
+    memberSince,
+    syncedLabel: ist.stamp,
+    istMinutes: ist.minutes,
+    year: ist.year,
+    repoStars,
+    langs: top4.length ? top4 : FALLBACK_DATA.langs,
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Design Tokens
 // ---------------------------------------------------------------------------
@@ -199,7 +328,7 @@ ${body}
 // ---------------------------------------------------------------------------
 // 1. HEADER.SVG — Procedural 3D dot-matrix sphere + 24h orbital ring + ID
 // ---------------------------------------------------------------------------
-function buildHeader() {
+function buildHeader(data) {
   const H = 310;
   const cx = 166;
   const cy = 144;
@@ -263,10 +392,10 @@ function buildHeader() {
     )
     .join("");
 
-  // 24-hour LED progress ring (72 precision dots — bright 00 -> ~17/24 like evening IST, subtle taper)
+  // 24-hour LED progress ring (72 precision dots — synced live to Bengaluru IST!)
   const ringR = 92;
   const ringCount = 72;
-  const litCutoff = 52; // ~17:20 progress aesthetic
+  const litCutoff = Math.max(3, Math.min(ringCount - 1, Math.round((data.istMinutes / (24 * 60)) * ringCount)));
   let ringDots = "";
   for (let i = 0; i < ringCount; i++) {
     const angle = (i / ringCount) * Math.PI * 2 - Math.PI / 2;
@@ -636,13 +765,18 @@ function buildAbout() {
 // ---------------------------------------------------------------------------
 // 3. PROJECTS.SVG — Symmetrical 2x3 Swiss index + Cascadia Mono Italic typing
 // ---------------------------------------------------------------------------
-function buildProjects() {
+function buildProjects(data) {
   const H = 362;
   const padX = 24;
   const padTop = 52;
   const gap = 12;
   const cardW = (W - padX * 2 - gap) / 2; // 390
   const cardH = 90;
+
+  const starLabel = (repo, fallback) => {
+    const n = data.repoStars?.[repo.toLowerCase()] ?? 0;
+    return n > 0 ? `★ ${n}` : fallback;
+  };
 
   const items = [
     {
@@ -655,7 +789,7 @@ function buildProjects() {
       hl1: [],
       hl2: [["BioForge DSC", ACCENT_TEXT]],
       meta: "TypeScript · Python · MediaPipe",
-      right: "★ 1",
+      right: starLabel("seizurelense", "WINNER"),
       highlight: true,
     },
     {
@@ -667,7 +801,7 @@ function buildProjects() {
       hl1: [["Whisper STT", ACCENT_TEXT]],
       hl2: [],
       meta: "Python · Ollama · SQLite",
-      right: "★ 1",
+      right: starLabel("jarvis", "LOCAL AI"),
     },
     {
       idx: "03",
@@ -678,7 +812,7 @@ function buildProjects() {
       hl1: [],
       hl2: [["DC internal resistance", ACCENT_TEXT]],
       meta: "Python · PySide6 · NumPy",
-      right: "★ 1",
+      right: starLabel("dacctries", "DESKTOP"),
     },
     {
       idx: "04",
@@ -689,7 +823,7 @@ function buildProjects() {
       hl1: [["ESP32", ACCENT_TEXT]],
       hl2: [],
       meta: "C++ · C · ESP32",
-      right: "FIRMWARE",
+      right: starLabel("breatheos", "FIRMWARE"),
     },
     {
       idx: "05",
@@ -700,7 +834,7 @@ function buildProjects() {
       hl1: [["dot-matrix", ACCENT_TEXT]],
       hl2: [],
       meta: "C# · Dot-Matrix · Windows",
-      right: "★ 1",
+      right: starLabel("orbitalwall", "WINDOWS"),
     },
     {
       idx: "06",
@@ -948,7 +1082,7 @@ function buildStack() {
 // ---------------------------------------------------------------------------
 // 5. STATS.SVG — Telemetry + Cascadia Mono Italic typing + animated bars
 // ---------------------------------------------------------------------------
-function buildStats() {
+function buildStats(data) {
   const H = 264;
   const defs = `
     <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
@@ -960,12 +1094,12 @@ function buildStats() {
       <stop offset="100%" stop-color="${C.accent}" stop-opacity="0"/>
     </radialGradient>`;
 
-  // Left: Verified GitHub metrics + electrochemical discharge curve Easter egg
+  // Left: Live GitHub metrics + electrochemical discharge curve Easter egg
   const metrics = [
-    ["public repos", "5", "indexed", true],
-    ["codebase size", "1.71 MB", "all repos", false],
-    ["stars earned", "4", "github api", true],
-    ["member since", "Jul 2025", "@desaiarpit13", false],
+    ["public repos", String(data.repoCount), "indexed", true],
+    ["codebase size", formatBytesMB(data.totalBytes), "all repos", false],
+    ["stars earned", String(data.totalStars), "github api", true],
+    ["member since", data.memberSince, `@${USERNAME}`, false],
   ];
 
   const mDefs = [];
@@ -1006,13 +1140,7 @@ function buildStats() {
   const areaPath = `${curvePath} L 358 228 L 34 228 Z`;
 
   // Right: Exact byte-weighted language distribution from GitHub API
-  const langs = [
-    { name: "Python", pct: 73.9, color: C.accent },
-    { name: "TypeScript", pct: 9.5, color: "#d4d4d8" },
-    { name: "JavaScript", pct: 6.5, color: "#a1a1aa" },
-    { name: "C++", pct: 5.9, color: "#71717a" },
-    { name: "C# / HTML / C / CSS", pct: 4.1, color: "#4a4a55" },
-  ];
+  const langs = data.langs;
 
   const barX = 420;
   const barW = 386;
@@ -1069,6 +1197,7 @@ function buildStats() {
 
   <!-- Left column: GitHub snapshot + V(t) curve -->
   <text x="34" y="50" class="mono" font-size="9" letter-spacing="1.4" fill="${C.faint}" dominant-baseline="middle">SNAPSHOT</text>
+  <text x="358" y="50" class="mono" font-size="8.2" letter-spacing="0.9" fill="${C.faint}" text-anchor="end" dominant-baseline="middle">${esc(data.syncedLabel)}</text>
   ${metricRows}
 
   <line x1="34" y1="154" x2="358" y2="154" stroke="${C.border}" stroke-width="0.7" stroke-opacity="0.8"/>
@@ -1103,7 +1232,7 @@ function buildStats() {
 
   <!-- Right column: Language distribution -->
   <text x="${barX}" y="50" class="mono" font-size="9" letter-spacing="1.4" fill="${C.faint}" dominant-baseline="middle">LANGUAGE DISTRIBUTION</text>
-  <text x="${barX + barW}" y="50" class="mono" font-size="9" letter-spacing="0.8" fill="${C.faint}" text-anchor="end" dominant-baseline="middle">1,709,525 B</text>
+  <text x="${barX + barW}" y="50" class="mono" font-size="9" letter-spacing="0.8" fill="${C.faint}" text-anchor="end" dominant-baseline="middle">${data.totalBytes.toLocaleString("en-US")} B</text>
   <g class="sm-fade">
     <text x="${barX}" y="66" class="mono-it" font-size="10.4" font-style="italic" fill="${C.muted}" dominant-baseline="middle" clip-path="url(#${subTyper.clipId})">${esc("Byte-weighted across public repositories")}</text>
     ${subTyper.curEl}
@@ -1117,7 +1246,7 @@ function buildStats() {
 // ---------------------------------------------------------------------------
 // 6. FOOTER.SVG — Calm minimalist signoff card + Cascadia Mono Italic typing
 // ---------------------------------------------------------------------------
-function buildFooter() {
+function buildFooter(data) {
   const H = 132;
   const signoff = "logout · thanks for stopping by — Arpit Desai";
   const ftTyper = makeTyper({
@@ -1173,26 +1302,49 @@ function buildFooter() {
     </g>
   </g>
 
-  <text x="${W - 22}" y="${H - 14}" class="mono-it" font-size="8.8" font-style="italic" letter-spacing="1.0" fill="${C.faint}" text-anchor="end">BLR · 2026</text>
+  <text x="${W - 22}" y="${H - 14}" class="mono-it" font-size="8.8" font-style="italic" letter-spacing="1.0" fill="${C.faint}" text-anchor="end">BLR · ${data.year}</text>
 `;
 
   return wrapSvg(H, ftTyper.clipDef, styles, body, { respectReducedMotion: false });
 }
 
 // ---------------------------------------------------------------------------
-// Emit all assets
+// Emit all assets (live GitHub API when --live or GITHUB_TOKEN is set)
 // ---------------------------------------------------------------------------
-const files = {
-  "header.svg": buildHeader(),
-  "about.svg": buildAbout(),
-  "projects.svg": buildProjects(),
-  "stack.svg": buildStack(),
-  "stats.svg": buildStats(),
-  "footer.svg": buildFooter(),
-};
+async function main() {
+  let data = FALLBACK_DATA;
+  if (IS_LIVE) {
+    try {
+      data = await fetchLiveData();
+      console.log(
+        `live sync OK: ${data.repoCount} repos, ${data.totalStars} stars, ${data.totalBytes.toLocaleString("en-US")} B, ${data.syncedLabel}`
+      );
+    } catch (err) {
+      if (process.env.STRICT_LIVE === "1") {
+        console.error("live sync failed (STRICT_LIVE=1):", err.message);
+        process.exit(1);
+      }
+      console.warn("live sync failed, using fallback snapshot:", err.message);
+    }
+  } else {
+    const ist = getIstNow();
+    data = { ...FALLBACK_DATA, istMinutes: ist.minutes, year: ist.year };
+  }
 
-for (const [name, content] of Object.entries(files)) {
-  const dest = join(OUT_DIR, name);
-  writeFileSync(dest, content, "utf8");
-  console.log(`wrote assets/${name} (${Buffer.byteLength(content, "utf8")} bytes)`);
+  const files = {
+    "header.svg": buildHeader(data),
+    "about.svg": buildAbout(),
+    "projects.svg": buildProjects(data),
+    "stack.svg": buildStack(),
+    "stats.svg": buildStats(data),
+    "footer.svg": buildFooter(data),
+  };
+
+  for (const [name, content] of Object.entries(files)) {
+    const dest = join(OUT_DIR, name);
+    writeFileSync(dest, content, "utf8");
+    console.log(`wrote assets/${name} (${Buffer.byteLength(content, "utf8")} bytes)`);
+  }
 }
+
+await main();

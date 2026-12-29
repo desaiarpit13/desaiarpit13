@@ -119,19 +119,19 @@
     .smSub-cur { opacity: 0; animation: smSubMove 14s linear infinite, smSubVis 14s steps(1, end) infinite; }
     @keyframes barGrow0 {
       0%, 10.00% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-      24.00%, 95% { width: 285.3px; }
+      24.00%, 95% { width: 285.4px; }
       99%, 100% { width: 0px; }
     }
     .bar-grow-0 { animation: barGrow0 14s linear infinite; }
     @keyframes barGrow1 {
       0%, 15.00% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-      29.00%, 95% { width: 36.7px; }
+      29.00%, 95% { width: 36.8px; }
       99%, 100% { width: 0px; }
     }
     .bar-grow-1 { animation: barGrow1 14s linear infinite; }
     @keyframes barGrow2 {
       0%, 20.00% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-      34.00%, 95% { width: 25.1px; }
+      34.00%, 95% { width: 25.2px; }
       99%, 100% { width: 0px; }
     }
     .bar-grow-2 { animation: barGrow2 14s linear infinite; }
@@ -143,7 +143,7 @@
     .bar-grow-3 { animation: barGrow3 14s linear infinite; }
     @keyframes barGrow4 {
       0%, 30.00% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-      44.00%, 95% { width: 15.8px; }
+      44.00%, 95% { width: 15.7px; }
       99%, 100% { width: 0px; }
     }
     .bar-grow-4 { animation: barGrow4 14s linear infinite; }
@@ -162,6 +162,7 @@
 
   <!-- Left column: GitHub snapshot + V(t) curve -->
   <text x="34" y="50" class="mono" font-size="9" letter-spacing="1.4" fill="#50505b" dominant-baseline="middle">SNAPSHOT</text>
+  <text x="358" y="50" class="mono" font-size="8.2" letter-spacing="0.9" fill="#50505b" text-anchor="end" dominant-baseline="middle">LIVE · 30 DEC</text>
   
       <text x="34" y="68" class="mono-it" font-size="11" font-style="italic" fill="#6e6e7a" dominant-baseline="middle">public repos</text>
       <g class="sm-fade">
@@ -220,7 +221,7 @@
 
   <!-- Right column: Language distribution -->
   <text x="420" y="50" class="mono" font-size="9" letter-spacing="1.4" fill="#50505b" dominant-baseline="middle">LANGUAGE DISTRIBUTION</text>
-  <text x="806" y="50" class="mono" font-size="9" letter-spacing="0.8" fill="#50505b" text-anchor="end" dominant-baseline="middle">1,709,525 B</text>
+  <text x="806" y="50" class="mono" font-size="9" letter-spacing="0.8" fill="#50505b" text-anchor="end" dominant-baseline="middle">1,709,252 B</text>
   <g class="sm-fade">
     <text x="420" y="66" class="mono-it" font-size="10.4" font-style="italic" fill="#6e6e7a" dominant-baseline="middle" clip-path="url(#smSubClip)">Byte-weighted across public repositories</text>
     <rect class="smSub-cur" x="422.5" y="61.6" width="4.4" height="10" rx="1" fill="#ff642e" fill-opacity="0.9"/>
@@ -231,21 +232,21 @@
         <text x="434" y="90.5" class="mono-it" font-size="10.8" font-style="italic" fill="#ff7a4a" dominant-baseline="middle">Python</text>
         <text x="806" y="90.5" class="mono-it" font-size="10.3" font-style="italic" fill="#ff7a4a" text-anchor="end" dominant-baseline="middle">73.9%</text>
         <rect x="420" y="101" width="386" height="4" rx="2" fill="#17171c"/>
-        <rect class="bar-grow-0" x="420" y="101" width="285.3" height="4" rx="2" fill="#ff642e"/>
+        <rect class="bar-grow-0" x="420" y="101" width="285.4" height="4" rx="2" fill="#ff642e"/>
       </g>
       <g>
         <circle cx="423.5" cy="121" r="2.7" fill="#d4d4d8"/>
         <text x="434" y="121.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">TypeScript</text>
         <text x="806" y="121.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">9.5%</text>
         <rect x="420" y="132" width="386" height="4" rx="2" fill="#17171c"/>
-        <rect class="bar-grow-1" x="420" y="132" width="36.7" height="4" rx="2" fill="#d4d4d8"/>
+        <rect class="bar-grow-1" x="420" y="132" width="36.8" height="4" rx="2" fill="#d4d4d8"/>
       </g>
       <g>
         <circle cx="423.5" cy="152" r="2.7" fill="#a1a1aa"/>
         <text x="434" y="152.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">JavaScript</text>
         <text x="806" y="152.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">6.5%</text>
         <rect x="420" y="163" width="386" height="4" rx="2" fill="#17171c"/>
-        <rect class="bar-grow-2" x="420" y="163" width="25.1" height="4" rx="2" fill="#a1a1aa"/>
+        <rect class="bar-grow-2" x="420" y="163" width="25.2" height="4" rx="2" fill="#a1a1aa"/>
       </g>
       <g>
         <circle cx="423.5" cy="183" r="2.7" fill="#71717a"/>
@@ -256,10 +257,10 @@
       </g>
       <g>
         <circle cx="423.5" cy="214" r="2.7" fill="#4a4a55"/>
-        <text x="434" y="214.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">C# / HTML / C / CSS</text>
+        <text x="434" y="214.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">HTML / C# / CSS / C</text>
         <text x="806" y="214.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">4.1%</text>
         <rect x="420" y="225" width="386" height="4" rx="2" fill="#17171c"/>
-        <rect class="bar-grow-4" x="420" y="225" width="15.8" height="4" rx="2" fill="#4a4a55"/>
+        <rect class="bar-grow-4" x="420" y="225" width="15.7" height="4" rx="2" fill="#4a4a55"/>
       </g>
 
 </svg>
