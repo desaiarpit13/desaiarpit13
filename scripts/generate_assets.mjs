@@ -38,6 +38,22 @@ const FALLBACK_DATA = {
     { name: "C++", pct: 5.9, color: "#71717a" },
     { name: "C# / HTML / C / CSS", pct: 4.1, color: "#4a4a55" },
   ],
+  recentDays: [
+    { date: "2026-12-16", count: 0 },
+    { date: "2026-12-17", count: 0 },
+    { date: "2026-12-18", count: 0 },
+    { date: "2026-12-19", count: 0 },
+    { date: "2026-12-20", count: 0 },
+    { date: "2026-12-21", count: 0 },
+    { date: "2026-12-22", count: 0 },
+    { date: "2026-12-23", count: 0 },
+    { date: "2026-12-24", count: 0 },
+    { date: "2026-12-25", count: 0 },
+    { date: "2026-12-26", count: 2 },
+    { date: "2026-12-27", count: 5 },
+    { date: "2026-12-28", count: 0 },
+    { date: "2026-12-29", count: 6 },
+  ],
 };
 
 const LANG_RAMPS = ["#ff642e", "#d4d4d8", "#a1a1aa", "#71717a", "#4a4a55"];
@@ -60,6 +76,67 @@ function formatBytesMB(bytes) {
   return `${bytes} B`;
 }
 
+async function fetchRecentActivity(headers) {
+  // Primary: public GitHub contributions calendar (matches profile graph exactly, zero auth needed)
+  try {
+    const res = await fetch(`https://github.com/users/${USERNAME}/contributions`, {
+      headers: { "User-Agent": headers["User-Agent"] },
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (res.ok) {
+      const html = await res.text();
+      const idToDate = {};
+      for (const m of html.matchAll(/id="(contribution-day-component-[^"]+)"[^>]*data-date="(\d{4}-\d{2}-\d{2})"/g)) {
+        idToDate[m[1]] = m[2];
+      }
+      for (const m of html.matchAll(/data-date="(\d{4}-\d{2}-\d{2})"[^>]*id="(contribution-day-component-[^"]+)"/g)) {
+        idToDate[m[2]] = m[1];
+      }
+      const days = [];
+      for (const m of html.matchAll(/<tool-tip[^>]*for="(contribution-day-component-[^"]+)"[^>]*>([^<]+)<\/tool-tip>/g)) {
+        const date = idToDate[m[1]];
+        if (!date) continue;
+        const cm = m[2].trim().match(/^(\d+)\s+contribution/);
+        days.push({ date, count: cm ? Number(cm[1]) : 0 });
+      }
+      if (days.length >= 14) {
+        days.sort((a, b) => a.date.localeCompare(b.date));
+        return days.slice(-14);
+      }
+    }
+  } catch (err) {
+    console.warn("public calendar fetch failed, trying GraphQL:", err.message);
+  }
+
+  // Secondary: GitHub GraphQL contributionCalendar (when GITHUB_TOKEN is available)
+  if (process.env.GITHUB_TOKEN) {
+    try {
+      const q = JSON.stringify({
+        query: `{ user(login: "${USERNAME}") { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }`,
+      });
+      const res = await fetch("https://api.github.com/graphql", {
+        method: "POST",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: q,
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        const weeks = json?.data?.user?.contributionsCollection?.contributionCalendar?.weeks ?? [];
+        const days = weeks
+          .flatMap((w) => w.contributionDays || [])
+          .map((d) => ({ date: d.date, count: d.contributionCount || 0 }))
+          .sort((a, b) => a.date.localeCompare(b.date));
+        if (days.length >= 14) return days.slice(-14);
+      }
+    } catch (err) {
+      console.warn("GraphQL calendar fetch failed:", err.message);
+    }
+  }
+
+  return FALLBACK_DATA.recentDays;
+}
+
 async function fetchLiveData() {
   const headers = {
     "User-Agent": `${USERNAME}-profile-generator`,
@@ -75,9 +152,10 @@ async function fetchLiveData() {
     return res.json();
   };
 
-  const [user, repos] = await Promise.all([
+  const [user, repos, recentDays] = await Promise.all([
     getJson(`https://api.github.com/users/${USERNAME}`),
     getJson(`https://api.github.com/users/${USERNAME}/repos?per_page=100&type=owner`),
+    fetchRecentActivity(headers),
   ]);
 
   const ownRepos = repos.filter((r) => !r.fork);
@@ -138,6 +216,7 @@ async function fetchLiveData() {
     year: ist.year,
     repoStars,
     langs: top4.length ? top4 : FALLBACK_DATA.langs,
+    recentDays,
   };
 }
 
@@ -1084,15 +1163,7 @@ function buildStack() {
 // ---------------------------------------------------------------------------
 function buildStats(data) {
   const H = 264;
-  const defs = `
-    <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${C.accent}" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="${C.accent}" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="tracerGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${C.accent}" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="${C.accent}" stop-opacity="0"/>
-    </radialGradient>`;
+  const defs = "";
 
   // Left: Live GitHub metrics + electrochemical discharge curve Easter egg
   const metrics = [
@@ -1134,10 +1205,57 @@ function buildStats(data) {
     })
     .join("");
 
-  // Stylized Li-ion NMC discharge curve (ohmic drop -> stable working plateau -> depletion knee)
-  const curvePath =
-    "M 34 176 L 44 185 C 58 189, 86 190, 128 191.5 C 186 193, 244 195, 282 199 C 312 203, 332 212, 358 226";
-  const areaPath = `${curvePath} L 358 228 L 34 228 Z`;
+  // Real 14-day GitHub contribution bar graph (rises with work, drops on idle days)
+  const days = (data.recentDays?.length ? data.recentDays : FALLBACK_DATA.recentDays).slice(-14);
+  const total14 = days.reduce((s, d) => s + d.count, 0);
+  const maxCount = Math.max(1, ...days.map((d) => d.count));
+  const chartX = 34;
+  const chartW = 324; // 34..358
+  const baseY = 226;
+  const maxBarH = 38; // keeps space for tiny value labels below header line (y=167)
+  const barGap = 6.6;
+  const actBarW = (chartW - barGap * (days.length - 1)) / days.length; // ~17.0px
+
+  const shortMon = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  const fmtDay = (iso) => {
+    const [, m, d] = iso.split("-");
+    return `${d} ${shortMon[Number(m) - 1]}`;
+  };
+  const firstLabel = days[0]?.date ? fmtDay(days[0].date) : "14D AGO";
+  const midLabel = days[Math.floor(days.length / 2)]?.date ? fmtDay(days[Math.floor(days.length / 2)].date) : "7D AGO";
+
+  const activityBars = days
+    .map((d, i) => {
+      const bx = +(chartX + i * (actBarW + barGap)).toFixed(1);
+      const isIdle = d.count === 0;
+      const ratio = d.count / maxCount;
+      const bh = isIdle ? 2.5 : Math.max(7, +(ratio * maxBarH).toFixed(1));
+      const by = +(baseY - bh).toFixed(1);
+      const isPeak = !isIdle && d.count === maxCount;
+      const fill = isIdle ? "#23232a" : lerpColor("#7a3219", C.accent, Math.pow(ratio, 0.8));
+      const st = 8.0 + i * 2.2;
+      const en = st + 12.0;
+      mCss.push(`
+    @keyframes actRise${i} {
+      0%, ${st.toFixed(2)}% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      ${en.toFixed(2)}%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl${i} {
+      0%, ${(st + 6.0).toFixed(2)}% { opacity: 0; }
+      ${(en + 1.0).toFixed(2)}%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-${i} { transform-origin: 0px ${baseY}px; animation: actRise${i} 14s linear infinite; }
+    .act-lbl-${i} { opacity: 0; animation: actLbl${i} 14s ease-out infinite; }`);
+      const countLbl = !isIdle
+        ? `<text class="act-lbl-${i} mono-it" x="${(bx + actBarW / 2).toFixed(1)}" y="${(by - 5).toFixed(1)}" font-size="7.4" font-style="italic" fill="${isPeak ? ACCENT_TEXT : C.secondary}" text-anchor="middle">${d.count}</text>`
+        : "";
+      return `
+      <rect class="act-bar-${i}" x="${bx}" y="${by}" width="${actBarW.toFixed(1)}" height="${bh}" rx="${isIdle ? 1 : 2.5}" fill="${fill}"/>
+      ${countLbl}`;
+    })
+    .join("");
 
   // Right: Exact byte-weighted language distribution from GitHub API
   const langs = data.langs;
@@ -1201,31 +1319,22 @@ function buildStats(data) {
   ${metricRows}
 
   <line x1="34" y1="154" x2="358" y2="154" stroke="${C.border}" stroke-width="0.7" stroke-opacity="0.8"/>
-  <text x="34" y="167" class="mono-it" font-size="8.6" font-style="italic" letter-spacing="0.9" fill="${C.muted}" dominant-baseline="middle">V(t) DISCHARGE SIGNATURE</text>
-  <text x="358" y="167" class="mono-it" font-size="8.4" font-style="italic" letter-spacing="0.6" fill="${ACCENT_TEXT}" text-anchor="end" dominant-baseline="middle">4.2V → 3.0V</text>
+  <text x="34" y="167" class="mono-it" font-size="8.6" font-style="italic" letter-spacing="0.9" fill="${C.muted}" dominant-baseline="middle">WORK ACTIVITY · 14D</text>
+  <text x="358" y="167" class="mono-it" font-size="8.4" font-style="italic" letter-spacing="0.6" fill="${ACCENT_TEXT}" text-anchor="end" dominant-baseline="middle">${total14} ${total14 === 1 ? "CONTRIBUTION" : "CONTRIBUTIONS"}</text>
 
-  <!-- Subtle gridlines -->
-  <g stroke="${C.border}" stroke-width="0.6" stroke-dasharray="2 4" stroke-opacity="0.75">
-    <line x1="34" y1="184" x2="358" y2="184"/>
-    <line x1="34" y1="204" x2="358" y2="204"/>
-    <line x1="34" y1="224" x2="358" y2="224"/>
+  <!-- Subtle horizontal gridlines + baseline -->
+  <g stroke="${C.border}" stroke-width="0.6" stroke-dasharray="2 4" stroke-opacity="0.65">
+    <line x1="34" y1="188" x2="358" y2="188"/>
+    <line x1="34" y1="207" x2="358" y2="207"/>
   </g>
-  <path d="${areaPath}" fill="url(#curveFill)"/>
-  <path id="dischargeCurve" d="${curvePath}" fill="none" stroke="${C.accent}" stroke-width="1.5" stroke-opacity="0.85" stroke-linecap="round"/>
+  <line x1="34" y1="${baseY}" x2="358" y2="${baseY}" stroke="${C.borderStrong}" stroke-width="0.7" stroke-opacity="0.75"/>
 
-  <!-- Subtle traveling telemetry sample dot along the discharge curve -->
-  <g>
-    <animateMotion dur="9s" begin="-3.2s" repeatCount="indefinite" rotate="auto">
-      <mpath href="#dischargeCurve"/>
-    </animateMotion>
-    <circle cx="0" cy="0" r="8" fill="url(#tracerGlow)"/>
-    <circle cx="0" cy="0" r="2.6" fill="${C.accent}"/>
-    <circle cx="0" cy="0" r="1" fill="#ffe4d6"/>
-  </g>
+  <!-- Live daily contribution bars (higher on work days, flat stub on idle days) -->
+  ${activityBars}
 
-  <text x="34" y="241" class="mono" font-size="8.2" letter-spacing="0.9" fill="${C.faint}" dominant-baseline="middle">OHMIC DROP</text>
-  <text x="196" y="241" class="mono" font-size="8.2" letter-spacing="0.9" fill="${C.faint}" text-anchor="middle" dominant-baseline="middle">PLATEAU</text>
-  <text x="358" y="241" class="mono" font-size="8.2" letter-spacing="0.9" fill="${C.faint}" text-anchor="end" dominant-baseline="middle">KNEE</text>
+  <text x="34" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="${C.faint}" dominant-baseline="middle">${firstLabel}</text>
+  <text x="196" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="${C.faint}" text-anchor="middle" dominant-baseline="middle">${midLabel}</text>
+  <text x="358" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="${ACCENT_TEXT}" text-anchor="end" dominant-baseline="middle">TODAY</text>
 
   <!-- Vertical divider -->
   <line x1="389" y1="50" x2="389" y2="${H - 22}" stroke="${C.border}" stroke-width="1"/>

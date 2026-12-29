@@ -1,13 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="264" viewBox="0 0 840 264" role="img">
   <defs>
-    <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ff642e" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#ff642e" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="tracerGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ff642e" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#ff642e" stop-opacity="0"/>
-    </radialGradient>
     <clipPath id="smV0Clip">
       <rect class="smV0-clip" x="164" y="56.6" width="110" height="17.3"/>
     </clipPath>
@@ -100,6 +92,174 @@
       33.21%, 100% { opacity: 0; }
     }
     .smV3-cur { opacity: 0; animation: smV3Move 14s linear infinite, smV3Vis 14s steps(1, end) infinite; }
+    @keyframes actRise0 {
+      0%, 8.00% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      20.00%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl0 {
+      0%, 14.00% { opacity: 0; }
+      21.00%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-0 { transform-origin: 0px 226px; animation: actRise0 14s linear infinite; }
+    .act-lbl-0 { opacity: 0; animation: actLbl0 14s ease-out infinite; }
+    @keyframes actRise1 {
+      0%, 10.20% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      22.20%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl1 {
+      0%, 16.20% { opacity: 0; }
+      23.20%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-1 { transform-origin: 0px 226px; animation: actRise1 14s linear infinite; }
+    .act-lbl-1 { opacity: 0; animation: actLbl1 14s ease-out infinite; }
+    @keyframes actRise2 {
+      0%, 12.40% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      24.40%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl2 {
+      0%, 18.40% { opacity: 0; }
+      25.40%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-2 { transform-origin: 0px 226px; animation: actRise2 14s linear infinite; }
+    .act-lbl-2 { opacity: 0; animation: actLbl2 14s ease-out infinite; }
+    @keyframes actRise3 {
+      0%, 14.60% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      26.60%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl3 {
+      0%, 20.60% { opacity: 0; }
+      27.60%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-3 { transform-origin: 0px 226px; animation: actRise3 14s linear infinite; }
+    .act-lbl-3 { opacity: 0; animation: actLbl3 14s ease-out infinite; }
+    @keyframes actRise4 {
+      0%, 16.80% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      28.80%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl4 {
+      0%, 22.80% { opacity: 0; }
+      29.80%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-4 { transform-origin: 0px 226px; animation: actRise4 14s linear infinite; }
+    .act-lbl-4 { opacity: 0; animation: actLbl4 14s ease-out infinite; }
+    @keyframes actRise5 {
+      0%, 19.00% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      31.00%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl5 {
+      0%, 25.00% { opacity: 0; }
+      32.00%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-5 { transform-origin: 0px 226px; animation: actRise5 14s linear infinite; }
+    .act-lbl-5 { opacity: 0; animation: actLbl5 14s ease-out infinite; }
+    @keyframes actRise6 {
+      0%, 21.20% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      33.20%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl6 {
+      0%, 27.20% { opacity: 0; }
+      34.20%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-6 { transform-origin: 0px 226px; animation: actRise6 14s linear infinite; }
+    .act-lbl-6 { opacity: 0; animation: actLbl6 14s ease-out infinite; }
+    @keyframes actRise7 {
+      0%, 23.40% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      35.40%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl7 {
+      0%, 29.40% { opacity: 0; }
+      36.40%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-7 { transform-origin: 0px 226px; animation: actRise7 14s linear infinite; }
+    .act-lbl-7 { opacity: 0; animation: actLbl7 14s ease-out infinite; }
+    @keyframes actRise8 {
+      0%, 25.60% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      37.60%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl8 {
+      0%, 31.60% { opacity: 0; }
+      38.60%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-8 { transform-origin: 0px 226px; animation: actRise8 14s linear infinite; }
+    .act-lbl-8 { opacity: 0; animation: actLbl8 14s ease-out infinite; }
+    @keyframes actRise9 {
+      0%, 27.80% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      39.80%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl9 {
+      0%, 33.80% { opacity: 0; }
+      40.80%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-9 { transform-origin: 0px 226px; animation: actRise9 14s linear infinite; }
+    .act-lbl-9 { opacity: 0; animation: actLbl9 14s ease-out infinite; }
+    @keyframes actRise10 {
+      0%, 30.00% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      42.00%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl10 {
+      0%, 36.00% { opacity: 0; }
+      43.00%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-10 { transform-origin: 0px 226px; animation: actRise10 14s linear infinite; }
+    .act-lbl-10 { opacity: 0; animation: actLbl10 14s ease-out infinite; }
+    @keyframes actRise11 {
+      0%, 32.20% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      44.20%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl11 {
+      0%, 38.20% { opacity: 0; }
+      45.20%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-11 { transform-origin: 0px 226px; animation: actRise11 14s linear infinite; }
+    .act-lbl-11 { opacity: 0; animation: actLbl11 14s ease-out infinite; }
+    @keyframes actRise12 {
+      0%, 34.40% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      46.40%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl12 {
+      0%, 40.40% { opacity: 0; }
+      47.40%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-12 { transform-origin: 0px 226px; animation: actRise12 14s linear infinite; }
+    .act-lbl-12 { opacity: 0; animation: actLbl12 14s ease-out infinite; }
+    @keyframes actRise13 {
+      0%, 36.60% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      48.60%, 95% { transform: scaleY(1); }
+      99%, 100% { transform: scaleY(0); }
+    }
+    @keyframes actLbl13 {
+      0%, 42.60% { opacity: 0; }
+      49.60%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .act-bar-13 { transform-origin: 0px 226px; animation: actRise13 14s linear infinite; }
+    .act-lbl-13 { opacity: 0; animation: actLbl13 14s ease-out infinite; }
     @keyframes smSubType {
       0%, 2.00% { width: 0px; animation-timing-function: steps(40, end); }
       18.00% { width: 245.7px; animation-timing-function: linear; }
@@ -190,31 +350,50 @@
       <text x="358" y="132.5" class="mono-it" font-size="9.2" font-style="italic" fill="#50505b" text-anchor="end" dominant-baseline="middle">@desaiarpit13</text>
 
   <line x1="34" y1="154" x2="358" y2="154" stroke="#1e1e24" stroke-width="0.7" stroke-opacity="0.8"/>
-  <text x="34" y="167" class="mono-it" font-size="8.6" font-style="italic" letter-spacing="0.9" fill="#6e6e7a" dominant-baseline="middle">V(t) DISCHARGE SIGNATURE</text>
-  <text x="358" y="167" class="mono-it" font-size="8.4" font-style="italic" letter-spacing="0.6" fill="#ff7a4a" text-anchor="end" dominant-baseline="middle">4.2V → 3.0V</text>
+  <text x="34" y="167" class="mono-it" font-size="8.6" font-style="italic" letter-spacing="0.9" fill="#6e6e7a" dominant-baseline="middle">WORK ACTIVITY · 14D</text>
+  <text x="358" y="167" class="mono-it" font-size="8.4" font-style="italic" letter-spacing="0.6" fill="#ff7a4a" text-anchor="end" dominant-baseline="middle">13 CONTRIBUTIONS</text>
 
-  <!-- Subtle gridlines -->
-  <g stroke="#1e1e24" stroke-width="0.6" stroke-dasharray="2 4" stroke-opacity="0.75">
-    <line x1="34" y1="184" x2="358" y2="184"/>
-    <line x1="34" y1="204" x2="358" y2="204"/>
-    <line x1="34" y1="224" x2="358" y2="224"/>
+  <!-- Subtle horizontal gridlines + baseline -->
+  <g stroke="#1e1e24" stroke-width="0.6" stroke-dasharray="2 4" stroke-opacity="0.65">
+    <line x1="34" y1="188" x2="358" y2="188"/>
+    <line x1="34" y1="207" x2="358" y2="207"/>
   </g>
-  <path d="M 34 176 L 44 185 C 58 189, 86 190, 128 191.5 C 186 193, 244 195, 282 199 C 312 203, 332 212, 358 226 L 358 228 L 34 228 Z" fill="url(#curveFill)"/>
-  <path id="dischargeCurve" d="M 34 176 L 44 185 C 58 189, 86 190, 128 191.5 C 186 193, 244 195, 282 199 C 312 203, 332 212, 358 226" fill="none" stroke="#ff642e" stroke-width="1.5" stroke-opacity="0.85" stroke-linecap="round"/>
+  <line x1="34" y1="226" x2="358" y2="226" stroke="#2a2a33" stroke-width="0.7" stroke-opacity="0.75"/>
 
-  <!-- Subtle traveling telemetry sample dot along the discharge curve -->
-  <g>
-    <animateMotion dur="9s" begin="-3.2s" repeatCount="indefinite" rotate="auto">
-      <mpath href="#dischargeCurve"/>
-    </animateMotion>
-    <circle cx="0" cy="0" r="8" fill="url(#tracerGlow)"/>
-    <circle cx="0" cy="0" r="2.6" fill="#ff642e"/>
-    <circle cx="0" cy="0" r="1" fill="#ffe4d6"/>
-  </g>
+  <!-- Live daily contribution bars (higher on work days, flat stub on idle days) -->
+  
+      <rect class="act-bar-0" x="34" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      
+      <rect class="act-bar-1" x="57.6" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      
+      <rect class="act-bar-2" x="81.2" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      
+      <rect class="act-bar-3" x="104.8" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      
+      <rect class="act-bar-4" x="128.5" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      
+      <rect class="act-bar-5" x="152.1" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      
+      <rect class="act-bar-6" x="175.7" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      
+      <rect class="act-bar-7" x="199.3" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      
+      <rect class="act-bar-8" x="222.9" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      
+      <rect class="act-bar-9" x="246.5" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      
+      <rect class="act-bar-10" x="270.1" y="213.3" width="17.0" height="12.7" rx="2.5" fill="#b14722"/>
+      <text class="act-lbl-10 mono-it" x="278.6" y="208.3" font-size="7.4" font-style="italic" fill="#a1a1aa" text-anchor="middle">2</text>
+      <rect class="act-bar-11" x="293.8" y="194.3" width="17.0" height="31.7" rx="2.5" fill="#ed5d2b"/>
+      <text class="act-lbl-11 mono-it" x="302.3" y="189.3" font-size="7.4" font-style="italic" fill="#a1a1aa" text-anchor="middle">5</text>
+      <rect class="act-bar-12" x="317.4" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      
+      <rect class="act-bar-13" x="341" y="188" width="17.0" height="38" rx="2.5" fill="#ff642e"/>
+      <text class="act-lbl-13 mono-it" x="349.5" y="183.0" font-size="7.4" font-style="italic" fill="#ff7a4a" text-anchor="middle">6</text>
 
-  <text x="34" y="241" class="mono" font-size="8.2" letter-spacing="0.9" fill="#50505b" dominant-baseline="middle">OHMIC DROP</text>
-  <text x="196" y="241" class="mono" font-size="8.2" letter-spacing="0.9" fill="#50505b" text-anchor="middle" dominant-baseline="middle">PLATEAU</text>
-  <text x="358" y="241" class="mono" font-size="8.2" letter-spacing="0.9" fill="#50505b" text-anchor="end" dominant-baseline="middle">KNEE</text>
+  <text x="34" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="#50505b" dominant-baseline="middle">16 DEC</text>
+  <text x="196" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="#50505b" text-anchor="middle" dominant-baseline="middle">23 DEC</text>
+  <text x="358" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="#ff7a4a" text-anchor="end" dominant-baseline="middle">TODAY</text>
 
   <!-- Vertical divider -->
   <line x1="389" y1="50" x2="389" y2="242" stroke="#1e1e24" stroke-width="1"/>
