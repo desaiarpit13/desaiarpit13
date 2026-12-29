@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="264" viewBox="0 0 840 264" role="img">
+  <defs>
+    <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff642e" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ff642e" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="tracerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff642e" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ff642e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+  </style>
+
+  <rect x="0.5" y="0.5" width="839" height="263" rx="14" fill="#0a0a0b" stroke="#1e1e24" stroke-width="1"/>
+  <line x1="0" y1="34" x2="840" y2="34" stroke="#1e1e24" stroke-width="1"/>
+  <g>
+    <circle cx="22" cy="17" r="3.4" fill="#2a2a33"/>
+    <circle cx="35" cy="17" r="3.4" fill="#2a2a33"/>
+    <circle cx="48" cy="17" r="3.4" fill="#2a2a33"/>
+  </g>
+  <text x="420" y="17.5" fill="#6e6e7a" font-family='ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace' font-size="10.5" letter-spacing="0.6" text-anchor="middle" dominant-baseline="middle">~ / telemetry</text>
+  <text x="818" y="17.5" fill="#50505b" font-family='ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace' font-size="9.5" letter-spacing="1.2" text-anchor="end" dominant-baseline="middle">04 / SIGNAL</text>
+
+  <!-- Left column: GitHub snapshot + V(t) curve -->
+  <text x="34" y="50" class="mono" font-size="9" letter-spacing="1.4" fill="#50505b" dominant-baseline="middle">SNAPSHOT</text>
+  
+      <text x="34" y="68" class="mono" font-size="11.2" fill="#6e6e7a" dominant-baseline="middle">public repos</text>
+      <text x="166" y="68" class="mono" font-size="11.6" font-weight="600" fill="#f2f2f5" dominant-baseline="middle">5</text>
+      <text x="358" y="68" class="mono" font-size="9.5" fill="#50505b" text-anchor="end" dominant-baseline="middle">indexed</text>
+      <text x="34" y="89.5" class="mono" font-size="11.2" fill="#6e6e7a" dominant-baseline="middle">codebase size</text>
+      <text x="166" y="89.5" class="mono" font-size="11.6" font-weight="600" fill="#f2f2f5" dominant-baseline="middle">1.71 MB</text>
+      <text x="358" y="89.5" class="mono" font-size="9.5" fill="#50505b" text-anchor="end" dominant-baseline="middle">all repos</text>
+      <text x="34" y="111" class="mono" font-size="11.2" fill="#6e6e7a" dominant-baseline="middle">stars earned</text>
+      <text x="166" y="111" class="mono" font-size="11.6" font-weight="600" fill="#f2f2f5" dominant-baseline="middle">4</text>
+      <text x="358" y="111" class="mono" font-size="9.5" fill="#50505b" text-anchor="end" dominant-baseline="middle">github api</text>
+      <text x="34" y="132.5" class="mono" font-size="11.2" fill="#6e6e7a" dominant-baseline="middle">member since</text>
+      <text x="166" y="132.5" class="mono" font-size="11.6" font-weight="600" fill="#f2f2f5" dominant-baseline="middle">Jul 2025</text>
+      <text x="358" y="132.5" class="mono" font-size="9.5" fill="#50505b" text-anchor="end" dominant-baseline="middle">@desaiarpit13</text>
+
+  <line x1="34" y1="154" x2="358" y2="154" stroke="#1e1e24" stroke-width="0.7" stroke-opacity="0.8"/>
+  <text x="34" y="167" class="mono" font-size="8.6" letter-spacing="1.1" fill="#6e6e7a" dominant-baseline="middle">V(t) DISCHARGE SIGNATURE</text>
+  <text x="358" y="167" class="mono" font-size="8.4" letter-spacing="0.8" fill="#50505b" text-anchor="end" dominant-baseline="middle">4.2V → 3.0V</text>
+
+  <!-- Subtle gridlines -->
+  <g stroke="#1e1e24" stroke-width="0.6" stroke-dasharray="2 4" stroke-opacity="0.75">
+    <line x1="34" y1="184" x2="358" y2="184"/>
+    <line x1="34" y1="204" x2="358" y2="204"/>
+    <line x1="34" y1="224" x2="358" y2="224"/>
+  </g>
+  <path d="M 34 176 L 44 185 C 58 189, 86 190, 128 191.5 C 186 193, 244 195, 282 199 C 312 203, 332 212, 358 226 L 358 228 L 34 228 Z" fill="url(#curveFill)"/>
+  <path id="dischargeCurve" d="M 34 176 L 44 185 C 58 189, 86 190, 128 191.5 C 186 193, 244 195, 282 199 C 312 203, 332 212, 358 226" fill="none" stroke="#ff642e" stroke-width="1.5" stroke-opacity="0.85" stroke-linecap="round"/>
+
+  <!-- Subtle traveling telemetry sample dot along the discharge curve -->
+  <g>
+    <animateMotion dur="9s" begin="-3.2s" repeatCount="indefinite" rotate="auto">
+      <mpath href="#dischargeCurve"/>
+    </animateMotion>
+    <circle cx="0" cy="0" r="8" fill="url(#tracerGlow)"/>
+    <circle cx="0" cy="0" r="2.6" fill="#ff642e"/>
+    <circle cx="0" cy="0" r="1" fill="#ffe4d6"/>
+  </g>
+
+  <text x="34" y="241" class="mono" font-size="8.2" letter-spacing="0.9" fill="#50505b" dominant-baseline="middle">OHMIC DROP</text>
+  <text x="196" y="241" class="mono" font-size="8.2" letter-spacing="0.9" fill="#50505b" text-anchor="middle" dominant-baseline="middle">PLATEAU</text>
+  <text x="358" y="241" class="mono" font-size="8.2" letter-spacing="0.9" fill="#50505b" text-anchor="end" dominant-baseline="middle">KNEE</text>
+
+  <!-- Vertical divider -->
+  <line x1="389" y1="50" x2="389" y2="242" stroke="#1e1e24" stroke-width="1"/>
+
+  <!-- Right column: Language distribution -->
+  <text x="420" y="50" class="mono" font-size="9" letter-spacing="1.4" fill="#50505b" dominant-baseline="middle">LANGUAGE DISTRIBUTION</text>
+  <text x="806" y="50" class="mono" font-size="9" letter-spacing="0.8" fill="#50505b" text-anchor="end" dominant-baseline="middle">1,709,525 B</text>
+  <text x="420" y="66" class="sans" font-size="11" fill="#6e6e7a" dominant-baseline="middle">Byte-weighted across public repositories</text>
+  
+      <g>
+        <circle cx="423.5" cy="90" r="2.7" fill="#ff642e"/>
+        <text x="434" y="90.5" class="mono" font-size="11" fill="#f2f2f5" dominant-baseline="middle">Python</text>
+        <text x="806" y="90.5" class="mono" font-size="10.5" fill="#ff642e" text-anchor="end" dominant-baseline="middle">73.9%</text>
+        <rect x="420" y="101" width="386" height="4" rx="2" fill="#17171c"/>
+        <rect x="420" y="101" width="285.3" height="4" rx="2" fill="#ff642e"/>
+      </g>
+      <g>
+        <circle cx="423.5" cy="121" r="2.7" fill="#d4d4d8"/>
+        <text x="434" y="121.5" class="mono" font-size="11" fill="#d4d4d8" dominant-baseline="middle">TypeScript</text>
+        <text x="806" y="121.5" class="mono" font-size="10.5" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">9.5%</text>
+        <rect x="420" y="132" width="386" height="4" rx="2" fill="#17171c"/>
+        <rect x="420" y="132" width="36.7" height="4" rx="2" fill="#d4d4d8"/>
+      </g>
+      <g>
+        <circle cx="423.5" cy="152" r="2.7" fill="#a1a1aa"/>
+        <text x="434" y="152.5" class="mono" font-size="11" fill="#d4d4d8" dominant-baseline="middle">JavaScript</text>
+        <text x="806" y="152.5" class="mono" font-size="10.5" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">6.5%</text>
+        <rect x="420" y="163" width="386" height="4" rx="2" fill="#17171c"/>
+        <rect x="420" y="163" width="25.1" height="4" rx="2" fill="#a1a1aa"/>
+      </g>
+      <g>
+        <circle cx="423.5" cy="183" r="2.7" fill="#71717a"/>
+        <text x="434" y="183.5" class="mono" font-size="11" fill="#d4d4d8" dominant-baseline="middle">C++</text>
+        <text x="806" y="183.5" class="mono" font-size="10.5" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">5.9%</text>
+        <rect x="420" y="194" width="386" height="4" rx="2" fill="#17171c"/>
+        <rect x="420" y="194" width="22.8" height="4" rx="2" fill="#71717a"/>
+      </g>
+      <g>
+        <circle cx="423.5" cy="214" r="2.7" fill="#4a4a55"/>
+        <text x="434" y="214.5" class="mono" font-size="11" fill="#d4d4d8" dominant-baseline="middle">C# / HTML / C / CSS</text>
+        <text x="806" y="214.5" class="mono" font-size="10.5" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">4.1%</text>
+        <rect x="420" y="225" width="386" height="4" rx="2" fill="#17171c"/>
+        <rect x="420" y="225" width="15.8" height="4" rx="2" fill="#4a4a55"/>
+      </g>
+
+</svg>
