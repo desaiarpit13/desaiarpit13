@@ -81,17 +81,20 @@ function windowFrame(height, title, indexTag, opts = {}) {
   <rect x="0.5" y="0.5" width="${W - 1}" height="${height - 1}" rx="14" fill="${C.bg}" stroke="${C.border}" stroke-width="1"/>${bar}`;
 }
 
-function wrapSvg(height, defs, styles, body) {
+function wrapSvg(height, defs, styles, body, { respectReducedMotion = true } = {}) {
+  const prm = respectReducedMotion
+    ? `
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }`
+    : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height}" viewBox="0 0 ${W} ${height}" role="img">
   <defs>${defs}
   </defs>
   <style>
     .mono { font-family: ${MONO}; }
     .sans { font-family: ${SANS}; }
-    ${styles}
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; }
-    }
+    ${styles}${prm}
   </style>
 ${body}
 </svg>
@@ -460,11 +463,6 @@ function buildAbout() {
     .bio-group { animation: bioFade ${DUR} ease-in-out infinite; }
     ${clipCss}
     ${cursorCss}
-    @media (prefers-reduced-motion: reduce) {
-      .about-cur-0, .about-cur-1 { opacity: 0 !important; }
-      .about-cur-2 { opacity: 1 !important; transform: translateX(${meta[2].endX}px) !important; }
-      .bio-group { opacity: 1 !important; }
-    }
   `;
 
   const pills = [
@@ -522,7 +520,7 @@ function buildAbout() {
   <text x="${W - 34}" y="184.5" class="mono" font-size="9.5" letter-spacing="1.1" fill="${C.faint}" text-anchor="end" dominant-baseline="middle">OFFLINE-FIRST · EST. 2025</text>
 `;
 
-  return wrapSvg(H, clipDefs, styles, body);
+  return wrapSvg(H, clipDefs, styles, body, { respectReducedMotion: false });
 }
 
 // ---------------------------------------------------------------------------

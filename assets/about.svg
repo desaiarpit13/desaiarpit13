@@ -100,15 +100,7 @@
       transform: translateX(393.7px);
       animation: curMove2 14s linear infinite, curVis2 14s steps(1, end) infinite;
     }
-    @media (prefers-reduced-motion: reduce) {
-      .about-cur-0, .about-cur-1 { opacity: 0 !important; }
-      .about-cur-2 { opacity: 1 !important; transform: translateX(393.7px) !important; }
-      .bio-group { opacity: 1 !important; }
-    }
   
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; }
-    }
   </style>
 
   <rect x="0.5" y="0.5" width="839" height="223" rx="14" fill="#0a0a0b" stroke="#1e1e24" stroke-width="1"/>
