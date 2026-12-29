@@ -752,11 +752,11 @@ function buildFooter() {
       ${ghIcon}
       <text x="20" y="0.5" fill="${C.inkSoft}">github.com/desaiarpit13</text>
     </g>
-    <g transform="translate(226, 0)">
+    <g transform="translate(264, 0)">
       ${liIcon}
-      <text x="20" y="0.5" fill="${C.inkSoft}">linkedin.com/in/arpit-desai-287b67287</text>
+      <text x="20" y="0.5" fill="${C.inkSoft}">linkedin.com/in/desaiarpit13</text>
     </g>
-    <g transform="translate(550, 0)">
+    <g transform="translate(560, 0)">
       ${mailIcon}
       <text x="20" y="0.5" fill="${C.inkSoft}">desaiarpit13@gmail.com</text>
     </g>
