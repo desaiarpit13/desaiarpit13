@@ -1,12 +1,110 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="224" viewBox="0 0 840 224" role="img">
   <defs>
+    <clipPath id="aboutClip0">
+      <rect class="about-clip-0" x="-2" y="-14" width="772" height="21"/>
+    </clipPath>
+    <clipPath id="aboutClip1">
+      <rect class="about-clip-1" x="-2" y="9" width="772" height="21"/>
+    </clipPath>
+    <clipPath id="aboutClip2">
+      <rect class="about-clip-2" x="-2" y="32" width="772" height="21"/>
+    </clipPath>
   </defs>
   <style>
     .mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; }
     
-    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.12; } }
-    .cursor { animation: blink 1.15s steps(1) infinite; }
+    .bio {
+      font-family: "Cascadia Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      font-style: italic;
+      font-size: 14px;
+    }
+    @keyframes bioFade {
+      0%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .bio-group { animation: bioFade 14s ease-in-out infinite; }
+    
+    @keyframes typeClip0 {
+      0%, 1.80% { width: 0px; animation-timing-function: steps(86, end); }
+      23.30% { width: 707.5px; animation-timing-function: linear; }
+      23.31%, 99% { width: 772px; }
+      100% { width: 0px; }
+    }
+    .about-clip-0 {
+      animation: typeClip0 14s linear infinite;
+    }
+    @keyframes typeClip1 {
+      0%, 24.70% { width: 0px; animation-timing-function: steps(67, end); }
+      41.50% { width: 551.6px; animation-timing-function: linear; }
+      41.51%, 99% { width: 772px; }
+      100% { width: 0px; }
+    }
+    .about-clip-1 {
+      animation: typeClip1 14s linear infinite;
+    }
+    @keyframes typeClip2 {
+      0%, 42.90% { width: 0px; animation-timing-function: steps(48, end); }
+      54.90% { width: 395.7px; animation-timing-function: linear; }
+      54.91%, 99% { width: 772px; }
+      100% { width: 0px; }
+    }
+    .about-clip-2 {
+      animation: typeClip2 14s linear infinite;
+    }
+    
+    @keyframes curMove0 {
+      0%, 1.80% { transform: translateX(0px); animation-timing-function: steps(86, end); }
+      23.30%, 100% { transform: translateX(705.5px); }
+    }
+    @keyframes curVis0 {
+      0%, 1.79% { opacity: 0; }
+      1.80%, 24.60% { opacity: 1; }
+      24.61%, 100% { opacity: 0; }
+    }
+    .about-cur-0 {
+      opacity: 0;
+      animation: curMove0 14s linear infinite, curVis0 14s steps(1, end) infinite;
+    }
+    @keyframes curMove1 {
+      0%, 24.70% { transform: translateX(0px); animation-timing-function: steps(67, end); }
+      41.50%, 100% { transform: translateX(549.6px); }
+    }
+    @keyframes curVis1 {
+      0%, 24.69% { opacity: 0; }
+      24.70%, 42.80% { opacity: 1; }
+      42.81%, 100% { opacity: 0; }
+    }
+    .about-cur-1 {
+      opacity: 0;
+      animation: curMove1 14s linear infinite, curVis1 14s steps(1, end) infinite;
+    }
+    @keyframes curMove2 {
+      0%, 42.90% { transform: translateX(0px); animation-timing-function: steps(48, end); }
+      54.90%, 100% { transform: translateX(393.7px); }
+    }
+    @keyframes curVis2 {
+      0%, 42.89% { opacity: 0; }
+      42.90%, 57% { opacity: 1; }
+      59%, 61% { opacity: 0.14; }
+      63%, 66% { opacity: 1; }
+      68%, 70% { opacity: 0.14; }
+      72%, 75% { opacity: 1; }
+      77%, 79% { opacity: 0.14; }
+      81%, 84% { opacity: 1; }
+      86%, 88% { opacity: 0.14; }
+      90%, 95% { opacity: 1; }
+      95.01%, 100% { opacity: 0; }
+    }
+    .about-cur-2 {
+      transform: translateX(393.7px);
+      animation: curMove2 14s linear infinite, curVis2 14s steps(1, end) infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .about-cur-0, .about-cur-1 { opacity: 0 !important; }
+      .about-cur-2 { opacity: 1 !important; transform: translateX(393.7px) !important; }
+      .bio-group { opacity: 1 !important; }
+    }
   
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; }
@@ -27,10 +125,13 @@
     <text x="16" y="0" font-size="12" fill="#a1a1aa" dominant-baseline="middle">cat ~/about.md</text>
   </g>
 
-  <g transform="translate(34, 96)" class="sans" font-size="14" fill="#d4d4d8">
-    <text x="0" y="0">I build things that think and things that charge — from offline AI assistants</text>
-    <text x="0" y="23">and clinical browser tools to battery telemetry suites and ESP32 firmware.</text>
-    <text x="0" y="46" fill="#a1a1aa">Drawn to hardware-meets-software systems where complex signals stay calm and legible.</text>
+  <g transform="translate(34, 96)" class="bio bio-group">
+    <text x="0" y="0" fill="#d4d4d8" font-style="italic" clip-path="url(#aboutClip0)">I work on projects ranging from AI assistants and web tools to battery systems and IoT</text>
+    <text x="0" y="23" fill="#d4d4d8" font-style="italic" clip-path="url(#aboutClip1)">Interested in electronics, software and exploring new technologies.</text>
+    <text x="0" y="46" fill="#a1a1aa" font-style="italic" clip-path="url(#aboutClip2)">Just learning, building and figuring things out.</text>
+    <rect class="about-cur-0" x="3" y="-10.5" width="6" height="13.5" rx="1" fill="#ff642e" fill-opacity="0.9"/>
+    <rect class="about-cur-1" x="3" y="12.5" width="6" height="13.5" rx="1" fill="#ff642e" fill-opacity="0.9"/>
+    <rect class="about-cur-2" x="3" y="35.5" width="6" height="13.5" rx="1" fill="#ff642e" fill-opacity="0.9"/>
   </g>
 
   <line x1="34" y1="158" x2="806" y2="158" stroke="#1e1e24" stroke-width="1"/>

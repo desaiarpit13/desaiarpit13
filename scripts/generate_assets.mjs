@@ -329,13 +329,142 @@ function buildHeader() {
 }
 
 // ---------------------------------------------------------------------------
-// 2. ABOUT.SVG — Clean editorial terminal dossier
+// 2. ABOUT.SVG — Terminal dossier with Cascadia Mono Italic typewriter reveal
 // ---------------------------------------------------------------------------
 function buildAbout() {
   const H = 224;
+  const BIO_FONT = `"Cascadia Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace`;
+  const FONT_SIZE = 14;
+  const CHAR_W = 8.203; // exact Cascadia Mono advance width at 14px
+
+  const lines = [
+    {
+      y: 0,
+      text: "I work on projects ranging from AI assistants and web tools to battery systems and IoT",
+      fill: C.inkSoft,
+    },
+    {
+      y: 23,
+      text: "Interested in electronics, software and exploring new technologies.",
+      fill: C.inkSoft,
+    },
+    {
+      y: 46,
+      text: "Just learning, building and figuring things out.",
+      fill: C.secondary,
+    },
+  ];
+
+  // Seamless 14s loop timeline (~35ms/char, uniform typing pace):
+  //   0.0% –  1.8% (0.00s – 0.25s)  prompt pause
+  //   1.8% – 23.3% (0.25s – 3.26s)  line 1 types left→right (86 chars)
+  //  24.7% – 41.5% (3.46s – 5.81s)  line 2 types left→right (67 chars)
+  //  42.9% – 54.9% (6.01s – 7.69s)  line 3 types left→right (48 chars)
+  //  54.9% – 95.0% (7.69s – 13.30s) hold full bio + calm blinking cursor
+  //  95.0% – 99.0% (13.30s – 13.86s) subtle fade out & reset
+  const timing = [
+    { start: 1.8, end: 23.3, holdEnd: 24.6 },
+    { start: 24.7, end: 41.5, holdEnd: 42.8 },
+    { start: 42.9, end: 54.9, holdEnd: 95.0 },
+  ];
+
+  const DUR = "14s";
+  const pct = (v) => `${v.toFixed(2)}%`;
+
+  const meta = lines.map((l, i) => {
+    const chars = l.text.length;
+    const exactW = +(chars * CHAR_W).toFixed(1);
+    const clipW = +(exactW + 2).toFixed(1); // matches x="-2" so each step ends at k * CHAR_W
+    const endX = exactW;
+    return { ...l, i, chars, width: clipW, endX, ...timing[i] };
+  });
+
+  const clipDefs = meta
+    .map(
+      (m) => `
+    <clipPath id="aboutClip${m.i}">
+      <rect class="about-clip-${m.i}" x="-2" y="${m.y - 14}" width="772" height="21"/>
+    </clipPath>`
+    )
+    .join("");
+
+  const clipCss = meta
+    .map(
+      (m) => `
+    @keyframes typeClip${m.i} {
+      0%, ${pct(m.start)} { width: 0px; animation-timing-function: steps(${m.chars}, end); }
+      ${pct(m.end)} { width: ${m.width}px; animation-timing-function: linear; }
+      ${pct(m.end + 0.01)}, 99% { width: 772px; }
+      100% { width: 0px; }
+    }
+    .about-clip-${m.i} {
+      animation: typeClip${m.i} ${DUR} linear infinite;
+    }`
+    )
+    .join("");
+
+  const cursorCss = meta
+    .map((m) => {
+      const isLast = m.i === meta.length - 1;
+      if (!isLast) {
+        return `
+    @keyframes curMove${m.i} {
+      0%, ${pct(m.start)} { transform: translateX(0px); animation-timing-function: steps(${m.chars}, end); }
+      ${pct(m.end)}, 100% { transform: translateX(${m.endX}px); }
+    }
+    @keyframes curVis${m.i} {
+      0%, ${pct(m.start - 0.01)} { opacity: 0; }
+      ${pct(m.start)}, ${pct(m.holdEnd)} { opacity: 1; }
+      ${pct(m.holdEnd + 0.01)}, 100% { opacity: 0; }
+    }
+    .about-cur-${m.i} {
+      opacity: 0;
+      animation: curMove${m.i} ${DUR} linear infinite, curVis${m.i} ${DUR} steps(1, end) infinite;
+    }`;
+      }
+      return `
+    @keyframes curMove${m.i} {
+      0%, ${pct(m.start)} { transform: translateX(0px); animation-timing-function: steps(${m.chars}, end); }
+      ${pct(m.end)}, 100% { transform: translateX(${m.endX}px); }
+    }
+    @keyframes curVis${m.i} {
+      0%, ${pct(m.start - 0.01)} { opacity: 0; }
+      ${pct(m.start)}, 57% { opacity: 1; }
+      59%, 61% { opacity: 0.14; }
+      63%, 66% { opacity: 1; }
+      68%, 70% { opacity: 0.14; }
+      72%, 75% { opacity: 1; }
+      77%, 79% { opacity: 0.14; }
+      81%, 84% { opacity: 1; }
+      86%, 88% { opacity: 0.14; }
+      90%, 95% { opacity: 1; }
+      95.01%, 100% { opacity: 0; }
+    }
+    .about-cur-${m.i} {
+      transform: translateX(${m.endX}px);
+      animation: curMove${m.i} ${DUR} linear infinite, curVis${m.i} ${DUR} steps(1, end) infinite;
+    }`;
+    })
+    .join("");
+
   const styles = `
-    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.12; } }
-    .cursor { animation: blink 1.15s steps(1) infinite; }
+    .bio {
+      font-family: ${BIO_FONT};
+      font-style: italic;
+      font-size: ${FONT_SIZE}px;
+    }
+    @keyframes bioFade {
+      0%, 95% { opacity: 1; }
+      99%, 100% { opacity: 0; }
+    }
+    .bio-group { animation: bioFade ${DUR} ease-in-out infinite; }
+    ${clipCss}
+    ${cursorCss}
+    @media (prefers-reduced-motion: reduce) {
+      .about-cur-0, .about-cur-1 { opacity: 0 !important; }
+      .about-cur-2 { opacity: 1 !important; transform: translateX(${meta[2].endX}px) !important; }
+      .bio-group { opacity: 1 !important; }
+    }
   `;
 
   const pills = [
@@ -365,16 +494,27 @@ function buildAbout() {
     })
     .join("");
 
+  const textLines = meta
+    .map(
+      (m) => `
+    <text x="0" y="${m.y}" fill="${m.fill}" font-style="italic" clip-path="url(#aboutClip${m.i})">${esc(m.text)}</text>`
+    )
+    .join("");
+
+  const cursors = meta
+    .map(
+      (m) => `
+    <rect class="about-cur-${m.i}" x="3" y="${m.y - 10.5}" width="6" height="13.5" rx="1" fill="${C.accent}" fill-opacity="0.9"/>`
+    )
+    .join("");
+
   const body = `${windowFrame(H, "~ / about.md", "01 / BIO")}
   <g transform="translate(34, 62)" class="mono">
     <text x="0" y="0" font-size="12" fill="${C.accent}" dominant-baseline="middle">$</text>
     <text x="16" y="0" font-size="12" fill="${C.secondary}" dominant-baseline="middle">cat ~/about.md</text>
   </g>
 
-  <g transform="translate(34, 96)" class="sans" font-size="14" fill="${C.inkSoft}">
-    <text x="0" y="0">I build things that think and things that charge — from offline AI assistants</text>
-    <text x="0" y="23">and clinical browser tools to battery telemetry suites and ESP32 firmware.</text>
-    <text x="0" y="46" fill="${C.secondary}">Drawn to hardware-meets-software systems where complex signals stay calm and legible.</text>
+  <g transform="translate(34, 96)" class="bio bio-group">${textLines}${cursors}
   </g>
 
   <line x1="34" y1="158" x2="${W - 34}" y2="158" stroke="${C.border}" stroke-width="1"/>
@@ -382,7 +522,7 @@ function buildAbout() {
   <text x="${W - 34}" y="184.5" class="mono" font-size="9.5" letter-spacing="1.1" fill="${C.faint}" text-anchor="end" dominant-baseline="middle">OFFLINE-FIRST · EST. 2025</text>
 `;
 
-  return wrapSvg(H, "", styles, body);
+  return wrapSvg(H, clipDefs, styles, body);
 }
 
 // ---------------------------------------------------------------------------
