@@ -33,8 +33,8 @@
 
 <sub>
   <a href="https://github.com/desaiarpit13">GitHub</a> &nbsp;&middot;&nbsp;
-  <a href="https://linkedin.com/in/desaiarpit13">LinkedIn</a> &nbsp;&middot;&nbsp;
-  <a href="mailto:desiarpit13@gmail.com">Email</a>
+  <a href="https://linkedin.com/in/arpit-desai-287b67287">LinkedIn</a> &nbsp;&middot;&nbsp;
+  <a href="mailto:desaiarpit13@gmail.com">Email</a>
 </sub>
 
 </div>
