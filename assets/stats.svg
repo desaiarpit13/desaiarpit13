@@ -8,14 +8,146 @@
       <stop offset="0%" stop-color="#ff642e" stop-opacity="0.8"/>
       <stop offset="100%" stop-color="#ff642e" stop-opacity="0"/>
     </radialGradient>
+    <clipPath id="smV0Clip">
+      <rect class="smV0-clip" x="164" y="56.6" width="110" height="17.3"/>
+    </clipPath>
+    <clipPath id="smV1Clip">
+      <rect class="smV1-clip" x="164" y="78.1" width="110" height="17.3"/>
+    </clipPath>
+    <clipPath id="smV2Clip">
+      <rect class="smV2-clip" x="164" y="99.6" width="110" height="17.3"/>
+    </clipPath>
+    <clipPath id="smV3Clip">
+      <rect class="smV3-clip" x="164" y="121.1" width="110" height="17.3"/>
+    </clipPath>
+    <clipPath id="smSubClip">
+      <rect class="smSub-clip" x="418" y="55.6" width="360" height="15.8"/>
+    </clipPath>
   </defs>
   <style>
-    .mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+    .mono { font-family: "Cascadia Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; }
     
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; }
+    .mono-it { font-family: "Cascadia Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; font-style: italic; }
+    @keyframes smFade { 0%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .sm-fade { animation: smFade 14s ease-in-out infinite; }
+    
+    @keyframes smV0Type {
+      0%, 2.00% { width: 0px; animation-timing-function: steps(1, end); }
+      8.50% { width: 8.7px; animation-timing-function: linear; }
+      8.51%, 99% { width: 110px; }
+      100% { width: 0px; }
     }
+    .smV0-clip { animation: smV0Type 14s linear infinite; }
+    @keyframes smV0Move {
+      0%, 2.00% { transform: translateX(0px); animation-timing-function: steps(1, end); }
+      8.50%, 100% { transform: translateX(6.7px); }
+    }
+    @keyframes smV0Vis {
+      0%, 1.99% { opacity: 0; }
+      2.00%, 9.20% { opacity: 1; }
+      9.21%, 100% { opacity: 0; }
+    }
+    .smV0-cur { opacity: 0; animation: smV0Move 14s linear infinite, smV0Vis 14s steps(1, end) infinite; }
+    @keyframes smV1Type {
+      0%, 10.00% { width: 0px; animation-timing-function: steps(7, end); }
+      16.50% { width: 48.8px; animation-timing-function: linear; }
+      16.51%, 99% { width: 110px; }
+      100% { width: 0px; }
+    }
+    .smV1-clip { animation: smV1Type 14s linear infinite; }
+    @keyframes smV1Move {
+      0%, 10.00% { transform: translateX(0px); animation-timing-function: steps(7, end); }
+      16.50%, 100% { transform: translateX(46.8px); }
+    }
+    @keyframes smV1Vis {
+      0%, 9.99% { opacity: 0; }
+      10.00%, 17.20% { opacity: 1; }
+      17.21%, 100% { opacity: 0; }
+    }
+    .smV1-cur { opacity: 0; animation: smV1Move 14s linear infinite, smV1Vis 14s steps(1, end) infinite; }
+    @keyframes smV2Type {
+      0%, 18.00% { width: 0px; animation-timing-function: steps(1, end); }
+      24.50% { width: 8.7px; animation-timing-function: linear; }
+      24.51%, 99% { width: 110px; }
+      100% { width: 0px; }
+    }
+    .smV2-clip { animation: smV2Type 14s linear infinite; }
+    @keyframes smV2Move {
+      0%, 18.00% { transform: translateX(0px); animation-timing-function: steps(1, end); }
+      24.50%, 100% { transform: translateX(6.7px); }
+    }
+    @keyframes smV2Vis {
+      0%, 17.99% { opacity: 0; }
+      18.00%, 25.20% { opacity: 1; }
+      25.21%, 100% { opacity: 0; }
+    }
+    .smV2-cur { opacity: 0; animation: smV2Move 14s linear infinite, smV2Vis 14s steps(1, end) infinite; }
+    @keyframes smV3Type {
+      0%, 26.00% { width: 0px; animation-timing-function: steps(8, end); }
+      32.50% { width: 55.4px; animation-timing-function: linear; }
+      32.51%, 99% { width: 110px; }
+      100% { width: 0px; }
+    }
+    .smV3-clip { animation: smV3Type 14s linear infinite; }
+    @keyframes smV3Move {
+      0%, 26.00% { transform: translateX(0px); animation-timing-function: steps(8, end); }
+      32.50%, 100% { transform: translateX(53.4px); }
+    }
+    @keyframes smV3Vis {
+      0%, 25.99% { opacity: 0; }
+      26.00%, 33.20% { opacity: 1; }
+      33.21%, 100% { opacity: 0; }
+    }
+    .smV3-cur { opacity: 0; animation: smV3Move 14s linear infinite, smV3Vis 14s steps(1, end) infinite; }
+    @keyframes smSubType {
+      0%, 2.00% { width: 0px; animation-timing-function: steps(40, end); }
+      18.00% { width: 245.7px; animation-timing-function: linear; }
+      18.01%, 99% { width: 360px; }
+      100% { width: 0px; }
+    }
+    .smSub-clip { animation: smSubType 14s linear infinite; }
+    @keyframes smSubMove {
+      0%, 2.00% { transform: translateX(0px); animation-timing-function: steps(40, end); }
+      18.00%, 100% { transform: translateX(243.7px); }
+    }
+    @keyframes smSubVis {
+      0%, 1.99% { opacity: 0; }
+      2.00%, 18.60% { opacity: 1; }
+      18.61%, 100% { opacity: 0; }
+    }
+    .smSub-cur { opacity: 0; animation: smSubMove 14s linear infinite, smSubVis 14s steps(1, end) infinite; }
+    @keyframes barGrow0 {
+      0%, 10.00% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      24.00%, 95% { width: 285.3px; }
+      99%, 100% { width: 0px; }
+    }
+    .bar-grow-0 { animation: barGrow0 14s linear infinite; }
+    @keyframes barGrow1 {
+      0%, 15.00% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      29.00%, 95% { width: 36.7px; }
+      99%, 100% { width: 0px; }
+    }
+    .bar-grow-1 { animation: barGrow1 14s linear infinite; }
+    @keyframes barGrow2 {
+      0%, 20.00% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      34.00%, 95% { width: 25.1px; }
+      99%, 100% { width: 0px; }
+    }
+    .bar-grow-2 { animation: barGrow2 14s linear infinite; }
+    @keyframes barGrow3 {
+      0%, 25.00% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      39.00%, 95% { width: 22.8px; }
+      99%, 100% { width: 0px; }
+    }
+    .bar-grow-3 { animation: barGrow3 14s linear infinite; }
+    @keyframes barGrow4 {
+      0%, 30.00% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      44.00%, 95% { width: 15.8px; }
+      99%, 100% { width: 0px; }
+    }
+    .bar-grow-4 { animation: barGrow4 14s linear infinite; }
+  
   </style>
 
   <rect x="0.5" y="0.5" width="839" height="263" rx="14" fill="#0a0a0b" stroke="#1e1e24" stroke-width="1"/>
@@ -25,28 +157,40 @@
     <circle cx="35" cy="17" r="3.4" fill="#2a2a33"/>
     <circle cx="48" cy="17" r="3.4" fill="#2a2a33"/>
   </g>
-  <text x="420" y="17.5" fill="#6e6e7a" font-family='ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace' font-size="10.5" letter-spacing="0.6" text-anchor="middle" dominant-baseline="middle">~ / telemetry</text>
-  <text x="818" y="17.5" fill="#50505b" font-family='ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace' font-size="9.5" letter-spacing="1.2" text-anchor="end" dominant-baseline="middle">04 / SIGNAL</text>
+  <text x="420" y="17.5" fill="#6e6e7a" font-family='"Cascadia Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace' font-size="10.5" letter-spacing="0.6" text-anchor="middle" dominant-baseline="middle">~ / telemetry</text>
+  <text x="818" y="17.5" fill="#50505b" font-family='"Cascadia Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace' font-size="9.5" letter-spacing="1.2" text-anchor="end" dominant-baseline="middle">04 / SIGNAL</text>
 
   <!-- Left column: GitHub snapshot + V(t) curve -->
   <text x="34" y="50" class="mono" font-size="9" letter-spacing="1.4" fill="#50505b" dominant-baseline="middle">SNAPSHOT</text>
   
-      <text x="34" y="68" class="mono" font-size="11.2" fill="#6e6e7a" dominant-baseline="middle">public repos</text>
-      <text x="166" y="68" class="mono" font-size="11.6" font-weight="600" fill="#f2f2f5" dominant-baseline="middle">5</text>
-      <text x="358" y="68" class="mono" font-size="9.5" fill="#50505b" text-anchor="end" dominant-baseline="middle">indexed</text>
-      <text x="34" y="89.5" class="mono" font-size="11.2" fill="#6e6e7a" dominant-baseline="middle">codebase size</text>
-      <text x="166" y="89.5" class="mono" font-size="11.6" font-weight="600" fill="#f2f2f5" dominant-baseline="middle">1.71 MB</text>
-      <text x="358" y="89.5" class="mono" font-size="9.5" fill="#50505b" text-anchor="end" dominant-baseline="middle">all repos</text>
-      <text x="34" y="111" class="mono" font-size="11.2" fill="#6e6e7a" dominant-baseline="middle">stars earned</text>
-      <text x="166" y="111" class="mono" font-size="11.6" font-weight="600" fill="#f2f2f5" dominant-baseline="middle">4</text>
-      <text x="358" y="111" class="mono" font-size="9.5" fill="#50505b" text-anchor="end" dominant-baseline="middle">github api</text>
-      <text x="34" y="132.5" class="mono" font-size="11.2" fill="#6e6e7a" dominant-baseline="middle">member since</text>
-      <text x="166" y="132.5" class="mono" font-size="11.6" font-weight="600" fill="#f2f2f5" dominant-baseline="middle">Jul 2025</text>
-      <text x="358" y="132.5" class="mono" font-size="9.5" fill="#50505b" text-anchor="end" dominant-baseline="middle">@desaiarpit13</text>
+      <text x="34" y="68" class="mono-it" font-size="11" font-style="italic" fill="#6e6e7a" dominant-baseline="middle">public repos</text>
+      <g class="sm-fade">
+        <text x="166" y="68" class="mono-it" font-size="11.4" font-weight="600" font-style="italic" fill="#ff7a4a" dominant-baseline="middle" clip-path="url(#smV0Clip)">5</text>
+        <rect class="smV0-cur" x="168.5" y="63.2" width="4.8" height="10.9" rx="1" fill="#ff642e" fill-opacity="0.9"/>
+      </g>
+      <text x="358" y="68" class="mono-it" font-size="9.2" font-style="italic" fill="#50505b" text-anchor="end" dominant-baseline="middle">indexed</text>
+      <text x="34" y="89.5" class="mono-it" font-size="11" font-style="italic" fill="#6e6e7a" dominant-baseline="middle">codebase size</text>
+      <g class="sm-fade">
+        <text x="166" y="89.5" class="mono-it" font-size="11.4" font-weight="600" font-style="italic" fill="#f2f2f5" dominant-baseline="middle" clip-path="url(#smV1Clip)">1.71 MB</text>
+        <rect class="smV1-cur" x="168.5" y="84.7" width="4.8" height="10.9" rx="1" fill="#ff642e" fill-opacity="0.9"/>
+      </g>
+      <text x="358" y="89.5" class="mono-it" font-size="9.2" font-style="italic" fill="#50505b" text-anchor="end" dominant-baseline="middle">all repos</text>
+      <text x="34" y="111" class="mono-it" font-size="11" font-style="italic" fill="#6e6e7a" dominant-baseline="middle">stars earned</text>
+      <g class="sm-fade">
+        <text x="166" y="111" class="mono-it" font-size="11.4" font-weight="600" font-style="italic" fill="#ff7a4a" dominant-baseline="middle" clip-path="url(#smV2Clip)">4</text>
+        <rect class="smV2-cur" x="168.5" y="106.2" width="4.8" height="10.9" rx="1" fill="#ff642e" fill-opacity="0.9"/>
+      </g>
+      <text x="358" y="111" class="mono-it" font-size="9.2" font-style="italic" fill="#50505b" text-anchor="end" dominant-baseline="middle">github api</text>
+      <text x="34" y="132.5" class="mono-it" font-size="11" font-style="italic" fill="#6e6e7a" dominant-baseline="middle">member since</text>
+      <g class="sm-fade">
+        <text x="166" y="132.5" class="mono-it" font-size="11.4" font-weight="600" font-style="italic" fill="#f2f2f5" dominant-baseline="middle" clip-path="url(#smV3Clip)">Jul 2025</text>
+        <rect class="smV3-cur" x="168.5" y="127.7" width="4.8" height="10.9" rx="1" fill="#ff642e" fill-opacity="0.9"/>
+      </g>
+      <text x="358" y="132.5" class="mono-it" font-size="9.2" font-style="italic" fill="#50505b" text-anchor="end" dominant-baseline="middle">@desaiarpit13</text>
 
   <line x1="34" y1="154" x2="358" y2="154" stroke="#1e1e24" stroke-width="0.7" stroke-opacity="0.8"/>
-  <text x="34" y="167" class="mono" font-size="8.6" letter-spacing="1.1" fill="#6e6e7a" dominant-baseline="middle">V(t) DISCHARGE SIGNATURE</text>
-  <text x="358" y="167" class="mono" font-size="8.4" letter-spacing="0.8" fill="#50505b" text-anchor="end" dominant-baseline="middle">4.2V → 3.0V</text>
+  <text x="34" y="167" class="mono-it" font-size="8.6" font-style="italic" letter-spacing="0.9" fill="#6e6e7a" dominant-baseline="middle">V(t) DISCHARGE SIGNATURE</text>
+  <text x="358" y="167" class="mono-it" font-size="8.4" font-style="italic" letter-spacing="0.6" fill="#ff7a4a" text-anchor="end" dominant-baseline="middle">4.2V → 3.0V</text>
 
   <!-- Subtle gridlines -->
   <g stroke="#1e1e24" stroke-width="0.6" stroke-dasharray="2 4" stroke-opacity="0.75">
@@ -77,42 +221,45 @@
   <!-- Right column: Language distribution -->
   <text x="420" y="50" class="mono" font-size="9" letter-spacing="1.4" fill="#50505b" dominant-baseline="middle">LANGUAGE DISTRIBUTION</text>
   <text x="806" y="50" class="mono" font-size="9" letter-spacing="0.8" fill="#50505b" text-anchor="end" dominant-baseline="middle">1,709,525 B</text>
-  <text x="420" y="66" class="sans" font-size="11" fill="#6e6e7a" dominant-baseline="middle">Byte-weighted across public repositories</text>
+  <g class="sm-fade">
+    <text x="420" y="66" class="mono-it" font-size="10.4" font-style="italic" fill="#6e6e7a" dominant-baseline="middle" clip-path="url(#smSubClip)">Byte-weighted across public repositories</text>
+    <rect class="smSub-cur" x="422.5" y="61.6" width="4.4" height="10" rx="1" fill="#ff642e" fill-opacity="0.9"/>
+  </g>
   
       <g>
         <circle cx="423.5" cy="90" r="2.7" fill="#ff642e"/>
-        <text x="434" y="90.5" class="mono" font-size="11" fill="#f2f2f5" dominant-baseline="middle">Python</text>
-        <text x="806" y="90.5" class="mono" font-size="10.5" fill="#ff642e" text-anchor="end" dominant-baseline="middle">73.9%</text>
+        <text x="434" y="90.5" class="mono-it" font-size="10.8" font-style="italic" fill="#ff7a4a" dominant-baseline="middle">Python</text>
+        <text x="806" y="90.5" class="mono-it" font-size="10.3" font-style="italic" fill="#ff7a4a" text-anchor="end" dominant-baseline="middle">73.9%</text>
         <rect x="420" y="101" width="386" height="4" rx="2" fill="#17171c"/>
-        <rect x="420" y="101" width="285.3" height="4" rx="2" fill="#ff642e"/>
+        <rect class="bar-grow-0" x="420" y="101" width="285.3" height="4" rx="2" fill="#ff642e"/>
       </g>
       <g>
         <circle cx="423.5" cy="121" r="2.7" fill="#d4d4d8"/>
-        <text x="434" y="121.5" class="mono" font-size="11" fill="#d4d4d8" dominant-baseline="middle">TypeScript</text>
-        <text x="806" y="121.5" class="mono" font-size="10.5" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">9.5%</text>
+        <text x="434" y="121.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">TypeScript</text>
+        <text x="806" y="121.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">9.5%</text>
         <rect x="420" y="132" width="386" height="4" rx="2" fill="#17171c"/>
-        <rect x="420" y="132" width="36.7" height="4" rx="2" fill="#d4d4d8"/>
+        <rect class="bar-grow-1" x="420" y="132" width="36.7" height="4" rx="2" fill="#d4d4d8"/>
       </g>
       <g>
         <circle cx="423.5" cy="152" r="2.7" fill="#a1a1aa"/>
-        <text x="434" y="152.5" class="mono" font-size="11" fill="#d4d4d8" dominant-baseline="middle">JavaScript</text>
-        <text x="806" y="152.5" class="mono" font-size="10.5" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">6.5%</text>
+        <text x="434" y="152.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">JavaScript</text>
+        <text x="806" y="152.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">6.5%</text>
         <rect x="420" y="163" width="386" height="4" rx="2" fill="#17171c"/>
-        <rect x="420" y="163" width="25.1" height="4" rx="2" fill="#a1a1aa"/>
+        <rect class="bar-grow-2" x="420" y="163" width="25.1" height="4" rx="2" fill="#a1a1aa"/>
       </g>
       <g>
         <circle cx="423.5" cy="183" r="2.7" fill="#71717a"/>
-        <text x="434" y="183.5" class="mono" font-size="11" fill="#d4d4d8" dominant-baseline="middle">C++</text>
-        <text x="806" y="183.5" class="mono" font-size="10.5" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">5.9%</text>
+        <text x="434" y="183.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">C++</text>
+        <text x="806" y="183.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">5.9%</text>
         <rect x="420" y="194" width="386" height="4" rx="2" fill="#17171c"/>
-        <rect x="420" y="194" width="22.8" height="4" rx="2" fill="#71717a"/>
+        <rect class="bar-grow-3" x="420" y="194" width="22.8" height="4" rx="2" fill="#71717a"/>
       </g>
       <g>
         <circle cx="423.5" cy="214" r="2.7" fill="#4a4a55"/>
-        <text x="434" y="214.5" class="mono" font-size="11" fill="#d4d4d8" dominant-baseline="middle">C# / HTML / C / CSS</text>
-        <text x="806" y="214.5" class="mono" font-size="10.5" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">4.1%</text>
+        <text x="434" y="214.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">C# / HTML / C / CSS</text>
+        <text x="806" y="214.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">4.1%</text>
         <rect x="420" y="225" width="386" height="4" rx="2" fill="#17171c"/>
-        <rect x="420" y="225" width="15.8" height="4" rx="2" fill="#4a4a55"/>
+        <rect class="bar-grow-4" x="420" y="225" width="15.8" height="4" rx="2" fill="#4a4a55"/>
       </g>
 
 </svg>

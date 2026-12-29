@@ -11,7 +11,7 @@
     </clipPath>
   </defs>
   <style>
-    .mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+    .mono { font-family: "Cascadia Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; }
     
     .bio {
@@ -110,17 +110,17 @@
     <circle cx="35" cy="17" r="3.4" fill="#2a2a33"/>
     <circle cx="48" cy="17" r="3.4" fill="#2a2a33"/>
   </g>
-  <text x="420" y="17.5" fill="#6e6e7a" font-family='ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace' font-size="10.5" letter-spacing="0.6" text-anchor="middle" dominant-baseline="middle">~ / about.md</text>
-  <text x="818" y="17.5" fill="#50505b" font-family='ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace' font-size="9.5" letter-spacing="1.2" text-anchor="end" dominant-baseline="middle">01 / BIO</text>
+  <text x="420" y="17.5" fill="#6e6e7a" font-family='"Cascadia Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace' font-size="10.5" letter-spacing="0.6" text-anchor="middle" dominant-baseline="middle">~ / about.md</text>
+  <text x="818" y="17.5" fill="#50505b" font-family='"Cascadia Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace' font-size="9.5" letter-spacing="1.2" text-anchor="end" dominant-baseline="middle">01 / BIO</text>
   <g transform="translate(34, 62)" class="mono">
     <text x="0" y="0" font-size="12" fill="#ff642e" dominant-baseline="middle">$</text>
     <text x="16" y="0" font-size="12" fill="#a1a1aa" dominant-baseline="middle">cat ~/about.md</text>
   </g>
 
   <g transform="translate(34, 96)" class="bio bio-group">
-    <text x="0" y="0" fill="#d4d4d8" font-style="italic" clip-path="url(#aboutClip0)">I work on projects ranging from AI assistants and web tools to battery systems and IoT</text>
+    <text x="0" y="0" fill="#d4d4d8" font-style="italic" clip-path="url(#aboutClip0)">I work on projects ranging from <tspan fill="#ff7a4a">AI assistants</tspan> and web tools to <tspan fill="#ff7a4a">battery systems</tspan> and <tspan fill="#ff7a4a">IoT</tspan></text>
     <text x="0" y="23" fill="#d4d4d8" font-style="italic" clip-path="url(#aboutClip1)">Interested in electronics, software and exploring new technologies.</text>
-    <text x="0" y="46" fill="#a1a1aa" font-style="italic" clip-path="url(#aboutClip2)">Just learning, building and figuring things out.</text>
+    <text x="0" y="46" fill="#a1a1aa" font-style="italic" clip-path="url(#aboutClip2)">Just learning, <tspan fill="#ff7a4a">building</tspan> and figuring things out.</text>
     <rect class="about-cur-0" x="3" y="-10.5" width="6" height="13.5" rx="1" fill="#ff642e" fill-opacity="0.9"/>
     <rect class="about-cur-1" x="3" y="12.5" width="6" height="13.5" rx="1" fill="#ff642e" fill-opacity="0.9"/>
     <rect class="about-cur-2" x="3" y="35.5" width="6" height="13.5" rx="1" fill="#ff642e" fill-opacity="0.9"/>

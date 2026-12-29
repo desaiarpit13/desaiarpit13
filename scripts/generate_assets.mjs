@@ -33,8 +33,10 @@ const C = {
   accentDim: "#c24d1e",
 };
 
-const MONO = `ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace`;
+const MONO = `"Cascadia Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace`;
 const SANS = `-apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif`;
+const CM_RATIO = 0.5859; // exact Cascadia Mono Italic advance ratio measured in Chrome
+const ACCENT_TEXT = "#ff7a4a"; // refined vermilion-orange for readable text pops on #0a0a0b
 
 const esc = (s) =>
   String(s)
@@ -42,6 +44,99 @@ const esc = (s) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+
+// Render text string with optional inline orange highlight segments: [[phrase, color], ...]
+function richText(text, highlights = []) {
+  if (!highlights.length) return esc(text);
+  let out = "";
+  let pos = 0;
+  while (pos < text.length) {
+    let bestIdx = -1;
+    let bestHit = null;
+    for (const h of highlights) {
+      const idx = text.indexOf(h[0], pos);
+      if (idx !== -1 && (bestIdx === -1 || idx < bestIdx)) {
+        bestIdx = idx;
+        bestHit = h;
+      }
+    }
+    if (bestIdx === -1) {
+      out += esc(text.slice(pos));
+      break;
+    }
+    if (bestIdx > pos) out += esc(text.slice(pos, bestIdx));
+    out += `<tspan fill="${bestHit[1]}">${esc(bestHit[0])}</tspan>`;
+    pos = bestIdx + bestHit[0].length;
+  }
+  return out;
+}
+
+// Helper: build clip-path + CSS keyframes + optional cursor for one typing line
+function makeTyper({ id, x = 0, y, text, fontSize, startPct, endPct, holdEndPct, dur, maxClipW = 772, showCursor = false, blinkAfter = false, cursorH, cursorYOff }) {
+  const chars = text.length;
+  const exactW = +(chars * fontSize * CM_RATIO).toFixed(1);
+  const clipW = +(exactW + 2).toFixed(1);
+  const ch = cursorH ?? +(fontSize * 0.96).toFixed(1);
+  const cyOff = cursorYOff ?? +(-(fontSize * 0.75)).toFixed(1);
+  const p = (v) => `${v.toFixed(2)}%`;
+
+  const clipDef = `
+    <clipPath id="${id}Clip">
+      <rect class="${id}-clip" x="${x - 2}" y="${(y - fontSize * 1.0).toFixed(1)}" width="${maxClipW}" height="${(fontSize * 1.52).toFixed(1)}"/>
+    </clipPath>`;
+
+  const clipCss = `
+    @keyframes ${id}Type {
+      0%, ${p(startPct)} { width: 0px; animation-timing-function: steps(${chars}, end); }
+      ${p(endPct)} { width: ${clipW}px; animation-timing-function: linear; }
+      ${p(endPct + 0.01)}, 99% { width: ${maxClipW}px; }
+      100% { width: 0px; }
+    }
+    .${id}-clip { animation: ${id}Type ${dur} linear infinite; }`;
+
+  let curCss = "";
+  let curEl = "";
+  if (showCursor) {
+    if (!blinkAfter) {
+      curCss = `
+    @keyframes ${id}Move {
+      0%, ${p(startPct)} { transform: translateX(0px); animation-timing-function: steps(${chars}, end); }
+      ${p(endPct)}, 100% { transform: translateX(${exactW}px); }
+    }
+    @keyframes ${id}Vis {
+      0%, ${p(Math.max(0, startPct - 0.01))} { opacity: 0; }
+      ${p(startPct)}, ${p(holdEndPct)} { opacity: 1; }
+      ${p(holdEndPct + 0.01)}, 100% { opacity: 0; }
+    }
+    .${id}-cur { opacity: 0; animation: ${id}Move ${dur} linear infinite, ${id}Vis ${dur} steps(1, end) infinite; }`;
+    } else {
+      const blinks = [];
+      let bt = endPct + 2;
+      let on = false;
+      while (bt < 94.5) {
+        const bEnd = Math.min(bt + (on ? 3 : 2.2), 95);
+        blinks.push(`${p(bt)}, ${p(bEnd)} { opacity: ${on ? 1 : 0.14}; }`);
+        bt = bEnd + 0.5;
+        on = !on;
+      }
+      curCss = `
+    @keyframes ${id}Move {
+      0%, ${p(startPct)} { transform: translateX(0px); animation-timing-function: steps(${chars}, end); }
+      ${p(endPct)}, 100% { transform: translateX(${exactW}px); }
+    }
+    @keyframes ${id}Vis {
+      0%, ${p(Math.max(0, startPct - 0.01))} { opacity: 0; }
+      ${p(startPct)}, ${p(endPct + 1.5)} { opacity: 1; }
+      ${blinks.join("\n      ")}
+      95.01%, 100% { opacity: 0; }
+    }
+    .${id}-cur { opacity: 0; animation: ${id}Move ${dur} linear infinite, ${id}Vis ${dur} steps(1, end) infinite; }`;
+    }
+    curEl = `<rect class="${id}-cur" x="${x + 2.5}" y="${(y + cyOff).toFixed(1)}" width="${+(fontSize * 0.42).toFixed(1)}" height="${ch}" rx="1" fill="${C.accent}" fill-opacity="0.9"/>`;
+  }
+
+  return { clipDef, css: clipCss + curCss, curEl, clipId: `${id}Clip` };
+}
 
 // Approximate monospace advance width for crisp chip sizing
 const monoWidth = (text, fontSize) => text.length * fontSize * 0.605;
@@ -81,7 +176,7 @@ function windowFrame(height, title, indexTag, opts = {}) {
   <rect x="0.5" y="0.5" width="${W - 1}" height="${height - 1}" rx="14" fill="${C.bg}" stroke="${C.border}" stroke-width="1"/>${bar}`;
 }
 
-function wrapSvg(height, defs, styles, body, { respectReducedMotion = true } = {}) {
+function wrapSvg(height, defs, styles, body, { respectReducedMotion = false } = {}) {
   const prm = respectReducedMotion
     ? `
     @media (prefers-reduced-motion: reduce) {
@@ -250,13 +345,25 @@ function buildHeader() {
     tailDots += `<circle cx="${tx}" cy="${ty}" r="${r}" fill="${C.accent}" fill-opacity="${op}"/>`;
   }
 
+  // Subtle left-to-right typewriter reveals inside the right terminal column (14s loop)
+  const hTypers = [
+    makeTyper({ id: "hdR0", x: 90, y: 200, text: "ECE Undergrad · Acharya Institute", fontSize: 11.2, startPct: 2.5, endPct: 12.5, holdEndPct: 13.5, dur: "14s", maxClipW: 340, showCursor: true, cursorYOff: -4.8 }),
+    makeTyper({ id: "hdR1", x: 90, y: 223, text: "Electrochemistry · Local AI · Firmware", fontSize: 11.2, startPct: 14.0, endPct: 25.5, holdEndPct: 26.5, dur: "14s", maxClipW: 340, showCursor: true, cursorYOff: -4.8 }),
+    makeTyper({ id: "hdR2", x: 90, y: 246, text: "BioForge Winner · AIR 44 NEC, IIT Bombay", fontSize: 11.2, startPct: 27.0, endPct: 39.0, holdEndPct: 40.0, dur: "14s", maxClipW: 340, showCursor: true, cursorYOff: -4.8 }),
+    makeTyper({ id: "hdCmd", x: 16, y: 276, text: "./profile --status ready", fontSize: 11.6, startPct: 41.0, endPct: 49.5, holdEndPct: 95.0, dur: "14s", maxClipW: 380, showCursor: true, blinkAfter: true, cursorYOff: -5.0 }),
+  ];
+
+  const defsWithClips = defs + hTypers.map((t) => t.clipDef).join("");
+
   const styles = `
-    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.12; } }
     @keyframes pulseDot { 0%, 100% { opacity: 0.95; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.86); } }
     @keyframes haloBreathe { 0%, 100% { opacity: 0.72; } 50% { opacity: 0.28; } }
-    .cursor { animation: blink 1.15s steps(1) infinite; }
-    .pulse-dot { transform-origin: 373px 68px; animation: pulseDot 3.2s ease-in-out infinite; }
+    @keyframes hdFade { 0%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .pulse-dot { transform-origin: 3px 68px; animation: pulseDot 3.2s ease-in-out infinite; }
     .halo { animation: haloBreathe 4.2s ease-in-out infinite; }
+    .hd-fade { animation: hdFade 14s ease-in-out infinite; }
+    .mono-it { font-family: ${MONO}; font-style: italic; }
+    ${hTypers.map((t) => t.css).join("")}
   `;
 
   const body = `
@@ -291,44 +398,40 @@ function buildHeader() {
   <!-- Hairline divider -->
   <line x1="336" y1="42" x2="336" y2="${H - 42}" stroke="url(#vRule)" stroke-width="1"/>
 
-  <!-- Right: Editorial identity + minimal terminal metadata -->
+  <!-- Right: Editorial identity + Cascadia Mono Italic terminal metadata -->
   <g transform="translate(370, 0)">
-    <circle class="pulse-dot" cx="3" cy="68" r="2.8" fill="${C.accent}" transform="translate(0,0)"/>
+    <circle class="pulse-dot" cx="3" cy="68" r="2.8" fill="${C.accent}"/>
     <text x="14" y="68.5" class="mono" fill="${C.muted}" font-size="10" letter-spacing="1.6" dominant-baseline="middle">DESAIARPIT13  ·  BENGALURU, IN</text>
 
     <text x="-1" y="122" class="sans" fill="${C.ink}" font-size="48" font-weight="600" letter-spacing="-1.6">Arpit Desai</text>
-    <text x="1" y="150" class="sans" fill="${C.secondary}" font-size="13.5" font-weight="400" letter-spacing="0.15">Battery Systems  ·  Edge AI  ·  Embedded Hardware</text>
+    <text x="1" y="150" class="mono-it" fill="${C.secondary}" font-size="12" font-style="italic">${richText("Battery Systems · Edge AI · Embedded Hardware", [["Edge AI", ACCENT_TEXT]])}</text>
 
     <line x1="0" y1="173" x2="428" y2="173" stroke="${C.border}" stroke-width="1"/>
 
-    <g class="mono" font-size="12" dominant-baseline="middle">
-      <text x="0" y="200" fill="${C.muted}">role</text>
-      <text x="74" y="200" fill="${C.faint}">/</text>
-      <text x="90" y="200" fill="${C.inkSoft}">ECE Undergrad · Acharya Institute</text>
+    <g class="mono-it" font-size="11.2" dominant-baseline="middle">
+      <text x="0" y="200" fill="${C.muted}" font-style="italic">role</text>
+      <text x="74" y="200" fill="${C.faint}" font-style="italic">/</text>
 
-      <text x="0" y="223" fill="${C.muted}">focus</text>
-      <text x="74" y="223" fill="${C.faint}">/</text>
-      <text x="90" y="223" fill="${C.inkSoft}">Electrochemistry · Local AI · Firmware</text>
+      <text x="0" y="223" fill="${C.muted}" font-style="italic">focus</text>
+      <text x="74" y="223" fill="${C.faint}" font-style="italic">/</text>
 
-      <text x="0" y="246" fill="${C.muted}">honors</text>
-      <text x="74" y="246" fill="${C.faint}">/</text>
-      <text x="90" y="246" fill="${C.inkSoft}">BioForge Winner · AIR 44 NEC, IIT Bombay</text>
+      <text x="0" y="246" fill="${C.muted}" font-style="italic">honors</text>
+      <text x="74" y="246" fill="${C.faint}" font-style="italic">/</text>
 
-      <text x="0" y="276" fill="${C.accent}">$</text>
-      <text x="16" y="276" fill="${C.secondary}">./profile --status ready</text>
-      <rect class="cursor" x="195" y="269" width="6.5" height="13" rx="1" fill="${C.inkSoft}"/>
+      <text x="0" y="276" fill="${C.accent}" font-style="normal" font-size="12">$</text>
+
+      <g class="hd-fade">
+        <text x="90" y="200" fill="${C.inkSoft}" font-style="italic" clip-path="url(#${hTypers[0].clipId})">${esc("ECE Undergrad · Acharya Institute")}</text>
+        <text x="90" y="223" fill="${C.inkSoft}" font-style="italic" clip-path="url(#${hTypers[1].clipId})">${richText("Electrochemistry · Local AI · Firmware", [["Local AI", ACCENT_TEXT]])}</text>
+        <text x="90" y="246" fill="${C.inkSoft}" font-style="italic" clip-path="url(#${hTypers[2].clipId})">${richText("BioForge Winner · AIR 44 NEC, IIT Bombay", [["BioForge Winner", ACCENT_TEXT], ["AIR 44", ACCENT_TEXT]])}</text>
+        <text x="16" y="276" fill="${C.secondary}" font-size="11.6" font-style="italic" clip-path="url(#${hTypers[3].clipId})">${richText("./profile --status ready", [["ready", ACCENT_TEXT]])}</text>
+        ${hTypers.map((t) => t.curEl).join("\n        ")}
+      </g>
     </g>
   </g>
 `;
 
-  // Fix pulse-dot transform-origin cleanly since it's inside translate(370, 0)
-  const fixedBody = body.replace(
-    'class="pulse-dot" cx="3" cy="68" r="2.8" fill="' + C.accent + '" transform="translate(0,0)"',
-    'class="pulse-dot" cx="3" cy="68" r="2.8" fill="' + C.accent + '"'
-  );
-  const fixedStyles = styles.replace("transform-origin: 373px 68px;", "transform-origin: 3px 68px;");
-
-  return wrapSvg(H, defs, fixedStyles, fixedBody);
+  return wrapSvg(H, defsWithClips, styles, body, { respectReducedMotion: false });
 }
 
 // ---------------------------------------------------------------------------
@@ -345,16 +448,23 @@ function buildAbout() {
       y: 0,
       text: "I work on projects ranging from AI assistants and web tools to battery systems and IoT",
       fill: C.inkSoft,
+      highlights: [
+        ["AI assistants", ACCENT_TEXT],
+        ["battery systems", ACCENT_TEXT],
+        ["IoT", ACCENT_TEXT],
+      ],
     },
     {
       y: 23,
       text: "Interested in electronics, software and exploring new technologies.",
       fill: C.inkSoft,
+      highlights: [],
     },
     {
       y: 46,
       text: "Just learning, building and figuring things out.",
       fill: C.secondary,
+      highlights: [["building", ACCENT_TEXT]],
     },
   ];
 
@@ -495,7 +605,7 @@ function buildAbout() {
   const textLines = meta
     .map(
       (m) => `
-    <text x="0" y="${m.y}" fill="${m.fill}" font-style="italic" clip-path="url(#aboutClip${m.i})">${esc(m.text)}</text>`
+    <text x="0" y="${m.y}" fill="${m.fill}" font-style="italic" clip-path="url(#aboutClip${m.i})">${richText(m.text, m.highlights)}</text>`
     )
     .join("");
 
@@ -524,7 +634,7 @@ function buildAbout() {
 }
 
 // ---------------------------------------------------------------------------
-// 3. PROJECTS.SVG — Symmetrical 2x3 Swiss precision index
+// 3. PROJECTS.SVG — Symmetrical 2x3 Swiss index + Cascadia Mono Italic typing
 // ---------------------------------------------------------------------------
 function buildProjects() {
   const H = 362;
@@ -542,6 +652,8 @@ function buildProjects() {
       badgeAccent: true,
       line1: "Offline clinical video & EEG evidence workbench",
       line2: "for safer epilepsy prescribing · BioForge DSC.",
+      hl1: [],
+      hl2: [["BioForge DSC", ACCENT_TEXT]],
       meta: "TypeScript · Python · MediaPipe",
       right: "★ 1",
       highlight: true,
@@ -552,6 +664,8 @@ function buildProjects() {
       badge: null,
       line1: "Floating desktop orb with offline Whisper STT,",
       line2: "local Qwen3.5 reasoning & Kokoro neural TTS.",
+      hl1: [["Whisper STT", ACCENT_TEXT]],
+      hl2: [],
       meta: "Python · Ollama · SQLite",
       right: "★ 1",
     },
@@ -561,6 +675,8 @@ function buildProjects() {
       badge: null,
       line1: "Battery discharge analyzer for capacity, energy,",
       line2: "DC internal resistance & phase segmentation.",
+      hl1: [],
+      hl2: [["DC internal resistance", ACCENT_TEXT]],
       meta: "Python · PySide6 · NumPy",
       right: "★ 1",
     },
@@ -570,6 +686,8 @@ function buildProjects() {
       badge: null,
       line1: "ESP32 air-quality firmware with sensor logging,",
       line2: "local database, OLED HUD & web dashboard.",
+      hl1: [["ESP32", ACCENT_TEXT]],
+      hl2: [],
       meta: "C++ · C · ESP32",
       right: "FIRMWARE",
     },
@@ -579,6 +697,8 @@ function buildProjects() {
       badge: null,
       line1: "Nothing-OS inspired 24-hour dot-matrix live",
       line2: "wallpaper with comet trail & hourly crossfades.",
+      hl1: [["dot-matrix", ACCENT_TEXT]],
+      hl2: [],
       meta: "C# · Dot-Matrix · Windows",
       right: "★ 1",
     },
@@ -589,18 +709,58 @@ function buildProjects() {
       badgeAccent: false,
       line1: "AIR 44, NEC (E-Cell IIT Bombay) · BioForge Winner",
       line2: "Best Delegate, UIS MUN '25 · HM '26 & Mock Parl.",
+      hl1: [["AIR 44", ACCENT_TEXT], ["BioForge Winner", ACCENT_TEXT]],
+      hl2: [],
       meta: "Core · AIMUNSOC · IED Cell",
       right: "LEADERSHIP",
       recessed: true,
     },
   ];
 
+  // Calm 16s loop: row-by-row left→right typewriter across the 6 cards
+  const allDefs = [];
+  const allCss = [];
   const cards = items
     .map((item, i) => {
       const col = i % 2;
       const row = Math.floor(i / 2);
       const x = padX + col * (cardW + gap);
       const y = padTop + row * (cardH + gap);
+
+      // Pair cards slightly staggered inside each row so it feels alive & calm
+      const baseStart = 2.0 + row * 15.5 + col * 2.5;
+      const t1 = makeTyper({
+        id: `pj${i}a`,
+        x: 18,
+        y: 43.5,
+        text: item.line1,
+        fontSize: 10,
+        startPct: baseStart,
+        endPct: baseStart + 6.8,
+        holdEndPct: baseStart + 7.2,
+        dur: "16s",
+        maxClipW: 356,
+        showCursor: true,
+        cursorH: 9.6,
+        cursorYOff: -4.2,
+      });
+      const t2 = makeTyper({
+        id: `pj${i}b`,
+        x: 18,
+        y: 58,
+        text: item.line2,
+        fontSize: 10,
+        startPct: baseStart + 7.4,
+        endPct: baseStart + 14.0,
+        holdEndPct: baseStart + 14.8,
+        dur: "16s",
+        maxClipW: 356,
+        showCursor: true,
+        cursorH: 9.6,
+        cursorYOff: -4.2,
+      });
+      allDefs.push(t1.clipDef, t2.clipDef);
+      allCss.push(t1.css, t2.css);
 
       const bg = item.recessed ? C.surfaceSub : C.surface;
       const border = item.highlight ? "#3a251d" : C.border;
@@ -633,25 +793,36 @@ function buildProjects() {
       <rect width="${cardW}" height="${cardH}" rx="9" fill="${bg}" stroke="${border}" stroke-width="1"/>
       ${pip}
       <text x="${idxX}" y="22" class="mono" font-size="10" fill="${item.highlight ? C.accent : C.muted}" dominant-baseline="middle">${item.idx}</text>
-      <text x="${titleX}" y="22" class="sans" font-size="13.8" font-weight="600" fill="${C.ink}" letter-spacing="-0.2" dominant-baseline="middle">${esc(item.title)}</text>
+      <text x="${titleX}" y="22" class="mono-it" font-size="12.6" font-weight="600" fill="${C.ink}" font-style="italic" letter-spacing="-0.2" dominant-baseline="middle">${esc(item.title)}</text>
       ${badgeSvg}
-      <text x="18" y="43.5" class="sans" font-size="11.2" fill="${C.secondary}" dominant-baseline="middle">${esc(item.line1)}</text>
-      <text x="18" y="58" class="sans" font-size="11.2" fill="${C.secondary}" dominant-baseline="middle">${esc(item.line2)}</text>
+      <g class="pj-fade">
+        <text x="18" y="43.5" class="mono-it" font-size="10" font-style="italic" fill="${C.secondary}" dominant-baseline="middle" clip-path="url(#${t1.clipId})">${richText(item.line1, item.hl1)}</text>
+        <text x="18" y="58" class="mono-it" font-size="10" font-style="italic" fill="${C.secondary}" dominant-baseline="middle" clip-path="url(#${t2.clipId})">${richText(item.line2, item.hl2)}</text>
+        ${t1.curEl}
+        ${t2.curEl}
+      </g>
       <line x1="18" y1="71" x2="${cardW - 18}" y2="71" stroke="${C.border}" stroke-width="0.7" stroke-opacity="0.7"/>
-      <text x="18" y="81" class="mono" font-size="9.2" fill="${C.muted}" dominant-baseline="middle">${esc(item.meta)}</text>
-      <text x="${cardW - 18}" y="81" class="mono" font-size="8.8" letter-spacing="0.6" fill="${item.highlight ? C.secondary : C.faint}" text-anchor="end" dominant-baseline="middle">${esc(item.right)}</text>
+      <text x="18" y="81" class="mono-it" font-size="8.9" font-style="italic" fill="${C.muted}" dominant-baseline="middle">${esc(item.meta)}</text>
+      <text x="${cardW - 18}" y="81" class="mono-it" font-size="8.6" font-style="italic" letter-spacing="0.5" fill="${item.highlight ? ACCENT_TEXT : C.faint}" text-anchor="end" dominant-baseline="middle">${esc(item.right)}</text>
     </g>`;
     })
     .join("");
 
+  const styles = `
+    .mono-it { font-family: ${MONO}; font-style: italic; }
+    @keyframes pjFade { 0%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .pj-fade { animation: pjFade 16s ease-in-out infinite; }
+    ${allCss.join("")}
+  `;
+
   const body = `${windowFrame(H, "~ / projects", "02 / INDEX")}
   ${cards}
 `;
-  return wrapSvg(H, "", "", body);
+  return wrapSvg(H, allDefs.join(""), styles, body, { respectReducedMotion: false });
 }
 
 // ---------------------------------------------------------------------------
-// 4. STACK.SVG — Precision specification sheet of languages, AI, data, HW
+// 4. STACK.SVG — Cascadia Mono Italic toolkit with streaming row reveal
 // ---------------------------------------------------------------------------
 function buildStack() {
   const H = 222;
@@ -708,22 +879,38 @@ function buildStack() {
   const startY = 58;
   const rowStep = 38;
   const chipStartX = 158;
+  const rowDefs = [];
+  const rowCss = [];
 
   const rowSvgs = rows
     .map((row, ri) => {
       const y = startY + ri * rowStep;
+      const st = 2.0 + ri * 9.0;
+      const en = st + 11.0;
+      rowDefs.push(`
+    <clipPath id="stRow${ri}Clip">
+      <rect class="st-row-${ri}" x="${chipStartX - 2}" y="${y - 4}" width="660" height="32"/>
+    </clipPath>`);
+      rowCss.push(`
+    @keyframes stReveal${ri} {
+      0%, ${st.toFixed(2)}% { width: 0px; animation-timing-function: steps(28, end); }
+      ${en.toFixed(2)}%, 99% { width: 660px; }
+      100% { width: 0px; }
+    }
+    .st-row-${ri} { animation: stReveal${ri} 14s linear infinite; }`);
+
       let cx = chipStartX;
       const chips = row.items
         .map((it) => {
-          const w = Math.ceil(monoWidth(it.t, 10.6) + 20);
+          const w = Math.ceil(monoWidth(it.t, 10.2) + 20);
           const stroke = it.hi ? C.accent : C.borderStrong;
-          const strokeOp = it.hi ? "0.38" : "0.75";
+          const strokeOp = it.hi ? "0.42" : "0.75";
           const fill = it.hi ? C.accent : C.chipBg;
-          const fillOp = it.hi ? "0.06" : "1";
-          const textColor = it.hi ? C.ink : C.inkSoft;
+          const fillOp = it.hi ? "0.08" : "1";
+          const textColor = it.hi ? ACCENT_TEXT : C.inkSoft;
           const el = `
       <rect x="${cx}" y="${y}" width="${w}" height="24" rx="5" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-opacity="${strokeOp}" stroke-width="0.9"/>
-      <text x="${cx + w / 2}" y="${y + 12.5}" class="mono" font-size="10.4" fill="${textColor}" text-anchor="middle" dominant-baseline="middle">${esc(it.t)}</text>`;
+      <text x="${cx + w / 2}" y="${y + 12.5}" class="mono-it" font-size="10.2" font-style="italic" fill="${textColor}" text-anchor="middle" dominant-baseline="middle">${esc(it.t)}</text>`;
           cx += w + 8;
           return el;
         })
@@ -736,21 +923,30 @@ function buildStack() {
 
       return `
     <g>
-      <text x="34" y="${y + 12.5}" class="mono" font-size="9.5" letter-spacing="1.4" fill="${C.muted}" dominant-baseline="middle">${esc(row.label)}</text>
-      ${chips}
+      <text x="34" y="${y + 12.5}" class="mono-it" font-size="9.4" font-style="italic" letter-spacing="1.2" fill="${C.muted}" dominant-baseline="middle">${esc(row.label)}</text>
+      <g class="st-fade" clip-path="url(#stRow${ri}Clip)">
+        ${chips}
+      </g>
       ${divider}
     </g>`;
     })
     .join("");
 
+  const styles = `
+    .mono-it { font-family: ${MONO}; font-style: italic; }
+    @keyframes stFade { 0%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .st-fade { animation: stFade 14s ease-in-out infinite; }
+    ${rowCss.join("")}
+  `;
+
   const body = `${windowFrame(H, "~ / stack", "03 / TOOLKIT")}
   ${rowSvgs}
 `;
-  return wrapSvg(H, "", "", body);
+  return wrapSvg(H, rowDefs.join(""), styles, body, { respectReducedMotion: false });
 }
 
 // ---------------------------------------------------------------------------
-// 5. STATS.SVG — Live GitHub metrics + voltage discharge curve + languages
+// 5. STATS.SVG — Telemetry + Cascadia Mono Italic typing + animated bars
 // ---------------------------------------------------------------------------
 function buildStats() {
   const H = 264;
@@ -766,24 +962,45 @@ function buildStats() {
 
   // Left: Verified GitHub metrics + electrochemical discharge curve Easter egg
   const metrics = [
-    ["public repos", "5", "indexed"],
-    ["codebase size", "1.71 MB", "all repos"],
-    ["stars earned", "4", "github api"],
-    ["member since", "Jul 2025", "@desaiarpit13"],
+    ["public repos", "5", "indexed", true],
+    ["codebase size", "1.71 MB", "all repos", false],
+    ["stars earned", "4", "github api", true],
+    ["member since", "Jul 2025", "@desaiarpit13", false],
   ];
 
+  const mDefs = [];
+  const mCss = [];
   const metricRows = metrics
-    .map(([k, v, meta], i) => {
+    .map(([k, v, meta, hi], i) => {
       const y = 68 + i * 21.5;
+      const st = 2.0 + i * 8.0;
+      const tVal = makeTyper({
+        id: `smV${i}`,
+        x: 166,
+        y,
+        text: v,
+        fontSize: 11.4,
+        startPct: st,
+        endPct: st + 6.5,
+        holdEndPct: st + 7.2,
+        dur: "14s",
+        maxClipW: 110,
+        showCursor: true,
+        cursorYOff: -4.8,
+      });
+      mDefs.push(tVal.clipDef);
+      mCss.push(tVal.css);
       return `
-      <text x="34" y="${y}" class="mono" font-size="11.2" fill="${C.muted}" dominant-baseline="middle">${esc(k)}</text>
-      <text x="166" y="${y}" class="mono" font-size="11.6" font-weight="600" fill="${C.ink}" dominant-baseline="middle">${esc(v)}</text>
-      <text x="358" y="${y}" class="mono" font-size="9.5" fill="${C.faint}" text-anchor="end" dominant-baseline="middle">${esc(meta)}</text>`;
+      <text x="34" y="${y}" class="mono-it" font-size="11" font-style="italic" fill="${C.muted}" dominant-baseline="middle">${esc(k)}</text>
+      <g class="sm-fade">
+        <text x="166" y="${y}" class="mono-it" font-size="11.4" font-weight="600" font-style="italic" fill="${hi ? ACCENT_TEXT : C.ink}" dominant-baseline="middle" clip-path="url(#${tVal.clipId})">${esc(v)}</text>
+        ${tVal.curEl}
+      </g>
+      <text x="358" y="${y}" class="mono-it" font-size="9.2" font-style="italic" fill="${C.faint}" text-anchor="end" dominant-baseline="middle">${esc(meta)}</text>`;
     })
     .join("");
 
   // Stylized Li-ion NMC discharge curve (ohmic drop -> stable working plateau -> depletion knee)
-  // Coordinates inside x: 34..358 (w=324), y: 174..226 (h=52)
   const curvePath =
     "M 34 176 L 44 185 C 58 189, 86 190, 128 191.5 C 186 193, 244 195, 282 199 C 312 203, 332 212, 358 226";
   const areaPath = `${curvePath} L 358 228 L 34 228 Z`;
@@ -799,20 +1016,54 @@ function buildStats() {
 
   const barX = 420;
   const barW = 386;
+
+  const subTyper = makeTyper({
+    id: "smSub",
+    x: barX,
+    y: 66,
+    text: "Byte-weighted across public repositories",
+    fontSize: 10.4,
+    startPct: 2.0,
+    endPct: 18.0,
+    holdEndPct: 18.6,
+    dur: "14s",
+    maxClipW: 360,
+    showCursor: true,
+    cursorYOff: -4.4,
+  });
+  mDefs.push(subTyper.clipDef);
+  mCss.push(subTyper.css);
+
   const langRows = langs
     .map((l, i) => {
       const y = 90 + i * 31;
       const fillW = Math.max(4, (l.pct / 100) * barW).toFixed(1);
+      const st = 10.0 + i * 5.0;
+      const en = st + 14.0;
+      mCss.push(`
+    @keyframes barGrow${i} {
+      0%, ${st.toFixed(2)}% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+      ${en.toFixed(2)}%, 95% { width: ${fillW}px; }
+      99%, 100% { width: 0px; }
+    }
+    .bar-grow-${i} { animation: barGrow${i} 14s linear infinite; }`);
       return `
       <g>
         <circle cx="${barX + 3.5}" cy="${y}" r="2.7" fill="${l.color}"/>
-        <text x="${barX + 14}" y="${y + 0.5}" class="mono" font-size="11" fill="${i === 0 ? C.ink : C.inkSoft}" dominant-baseline="middle">${esc(l.name)}</text>
-        <text x="${barX + barW}" y="${y + 0.5}" class="mono" font-size="10.5" fill="${i === 0 ? C.accent : C.secondary}" text-anchor="end" dominant-baseline="middle">${l.pct.toFixed(1)}%</text>
+        <text x="${barX + 14}" y="${y + 0.5}" class="mono-it" font-size="10.8" font-style="italic" fill="${i === 0 ? ACCENT_TEXT : C.inkSoft}" dominant-baseline="middle">${esc(l.name)}</text>
+        <text x="${barX + barW}" y="${y + 0.5}" class="mono-it" font-size="10.3" font-style="italic" fill="${i === 0 ? ACCENT_TEXT : C.secondary}" text-anchor="end" dominant-baseline="middle">${l.pct.toFixed(1)}%</text>
         <rect x="${barX}" y="${y + 11}" width="${barW}" height="4" rx="2" fill="#17171c"/>
-        <rect x="${barX}" y="${y + 11}" width="${fillW}" height="4" rx="2" fill="${l.color}"/>
+        <rect class="bar-grow-${i}" x="${barX}" y="${y + 11}" width="${fillW}" height="4" rx="2" fill="${l.color}"/>
       </g>`;
     })
     .join("");
+
+  const styles = `
+    .mono-it { font-family: ${MONO}; font-style: italic; }
+    @keyframes smFade { 0%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .sm-fade { animation: smFade 14s ease-in-out infinite; }
+    ${mCss.join("")}
+  `;
 
   const body = `${windowFrame(H, "~ / telemetry", "04 / SIGNAL")}
 
@@ -821,8 +1072,8 @@ function buildStats() {
   ${metricRows}
 
   <line x1="34" y1="154" x2="358" y2="154" stroke="${C.border}" stroke-width="0.7" stroke-opacity="0.8"/>
-  <text x="34" y="167" class="mono" font-size="8.6" letter-spacing="1.1" fill="${C.muted}" dominant-baseline="middle">V(t) DISCHARGE SIGNATURE</text>
-  <text x="358" y="167" class="mono" font-size="8.4" letter-spacing="0.8" fill="${C.faint}" text-anchor="end" dominant-baseline="middle">4.2V → 3.0V</text>
+  <text x="34" y="167" class="mono-it" font-size="8.6" font-style="italic" letter-spacing="0.9" fill="${C.muted}" dominant-baseline="middle">V(t) DISCHARGE SIGNATURE</text>
+  <text x="358" y="167" class="mono-it" font-size="8.4" font-style="italic" letter-spacing="0.6" fill="${ACCENT_TEXT}" text-anchor="end" dominant-baseline="middle">4.2V → 3.0V</text>
 
   <!-- Subtle gridlines -->
   <g stroke="${C.border}" stroke-width="0.6" stroke-dasharray="2 4" stroke-opacity="0.75">
@@ -853,21 +1104,43 @@ function buildStats() {
   <!-- Right column: Language distribution -->
   <text x="${barX}" y="50" class="mono" font-size="9" letter-spacing="1.4" fill="${C.faint}" dominant-baseline="middle">LANGUAGE DISTRIBUTION</text>
   <text x="${barX + barW}" y="50" class="mono" font-size="9" letter-spacing="0.8" fill="${C.faint}" text-anchor="end" dominant-baseline="middle">1,709,525 B</text>
-  <text x="${barX}" y="66" class="sans" font-size="11" fill="${C.muted}" dominant-baseline="middle">Byte-weighted across public repositories</text>
+  <g class="sm-fade">
+    <text x="${barX}" y="66" class="mono-it" font-size="10.4" font-style="italic" fill="${C.muted}" dominant-baseline="middle" clip-path="url(#${subTyper.clipId})">${esc("Byte-weighted across public repositories")}</text>
+    ${subTyper.curEl}
+  </g>
   ${langRows}
 `;
 
-  return wrapSvg(H, defs, "", body);
+  return wrapSvg(H, defs + mDefs.join(""), styles, body, { respectReducedMotion: false });
 }
 
 // ---------------------------------------------------------------------------
-// 6. FOOTER.SVG — Calm minimalist signoff card
+// 6. FOOTER.SVG — Calm minimalist signoff card + Cascadia Mono Italic typing
 // ---------------------------------------------------------------------------
 function buildFooter() {
   const H = 132;
+  const signoff = "logout · thanks for stopping by — Arpit Desai";
+  const ftTyper = makeTyper({
+    id: "ftLine",
+    x: 16,
+    y: 0,
+    text: signoff,
+    fontSize: 11.6,
+    startPct: 2.0,
+    endPct: 24.0,
+    holdEndPct: 95.0,
+    dur: "14s",
+    maxClipW: 520,
+    showCursor: true,
+    blinkAfter: true,
+    cursorYOff: -5.0,
+  });
+
   const styles = `
-    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.12; } }
-    .cursor { animation: blink 1.15s steps(1) infinite; }
+    .mono-it { font-family: ${MONO}; font-style: italic; }
+    @keyframes ftFade { 0%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .ft-fade { animation: ftFade 14s ease-in-out infinite; }
+    ${ftTyper.css}
   `;
 
   // Crisp 1.4px stroke icons matching terminal aesthetic
@@ -877,15 +1150,15 @@ function buildFooter() {
 
   const body = `${windowFrame(H, "~ / signoff", "05 / EOF")}
 
-  <g transform="translate(34, 66)" class="mono" font-size="12" dominant-baseline="middle">
-    <text x="0" y="0" fill="${C.accent}">$</text>
-    <text x="16" y="0" fill="${C.ink}">logout</text>
-    <text x="68" y="0" fill="${C.faint}">·</text>
-    <text x="84" y="0" fill="${C.secondary}">thanks for stopping by — Arpit Desai</text>
-    <rect class="cursor" x="352" y="-6.5" width="6.5" height="13" rx="1" fill="${C.muted}"/>
+  <g transform="translate(34, 66)" class="mono-it" font-size="11.6" dominant-baseline="middle">
+    <text x="0" y="0" fill="${C.accent}" font-style="normal" font-size="12">$</text>
+    <g class="ft-fade">
+      <text x="16" y="0" fill="${C.secondary}" font-style="italic" clip-path="url(#${ftTyper.clipId})">${richText(signoff, [["logout", C.ink], ["Arpit Desai", ACCENT_TEXT]])}</text>
+      ${ftTyper.curEl}
+    </g>
   </g>
 
-  <g transform="translate(34, 99)" class="mono" font-size="11" dominant-baseline="middle">
+  <g transform="translate(34, 99)" class="mono-it" font-size="10.6" font-style="italic" dominant-baseline="middle">
     <g transform="translate(0, 0)">
       ${ghIcon}
       <text x="20" y="0.5" fill="${C.inkSoft}">github.com/desaiarpit13</text>
@@ -900,10 +1173,10 @@ function buildFooter() {
     </g>
   </g>
 
-  <text x="${W - 22}" y="${H - 14}" class="mono" font-size="8.8" letter-spacing="1.1" fill="${C.faint}" text-anchor="end">BLR · 2026</text>
+  <text x="${W - 22}" y="${H - 14}" class="mono-it" font-size="8.8" font-style="italic" letter-spacing="1.0" fill="${C.faint}" text-anchor="end">BLR · 2026</text>
 `;
 
-  return wrapSvg(H, "", styles, body);
+  return wrapSvg(H, ftTyper.clipDef, styles, body, { respectReducedMotion: false });
 }
 
 // ---------------------------------------------------------------------------
