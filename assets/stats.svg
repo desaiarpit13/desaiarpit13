@@ -378,21 +378,21 @@
       
       <rect class="act-bar-7" x="199.3" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
       
-      <rect class="act-bar-8" x="222.9" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      <rect class="act-bar-8" x="222.9" y="213.3" width="17.0" height="12.7" rx="2.5" fill="#b14722"/>
+      <text class="act-lbl-8 mono-it" x="231.4" y="208.3" font-size="7.4" font-style="italic" fill="#a1a1aa" text-anchor="middle">2</text>
+      <rect class="act-bar-9" x="246.5" y="194.3" width="17.0" height="31.7" rx="2.5" fill="#ed5d2b"/>
+      <text class="act-lbl-9 mono-it" x="255.0" y="189.3" font-size="7.4" font-style="italic" fill="#a1a1aa" text-anchor="middle">5</text>
+      <rect class="act-bar-10" x="270.1" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
       
-      <rect class="act-bar-9" x="246.5" y="213.3" width="17.0" height="12.7" rx="2.5" fill="#b14722"/>
-      <text class="act-lbl-9 mono-it" x="255.0" y="208.3" font-size="7.4" font-style="italic" fill="#a1a1aa" text-anchor="middle">2</text>
-      <rect class="act-bar-10" x="270.1" y="194.3" width="17.0" height="31.7" rx="2.5" fill="#ed5d2b"/>
-      <text class="act-lbl-10 mono-it" x="278.6" y="189.3" font-size="7.4" font-style="italic" fill="#a1a1aa" text-anchor="middle">5</text>
-      <rect class="act-bar-11" x="293.8" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      <rect class="act-bar-11" x="293.8" y="188" width="17.0" height="38" rx="2.5" fill="#ff642e"/>
+      <text class="act-lbl-11 mono-it" x="302.3" y="183.0" font-size="7.4" font-style="italic" fill="#ff7a4a" text-anchor="middle">6</text>
+      <rect class="act-bar-12" x="317.4" y="194.3" width="17.0" height="31.7" rx="2.5" fill="#ed5d2b"/>
+      <text class="act-lbl-12 mono-it" x="325.9" y="189.3" font-size="7.4" font-style="italic" fill="#a1a1aa" text-anchor="middle">5</text>
+      <rect class="act-bar-13" x="341" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
       
-      <rect class="act-bar-12" x="317.4" y="188" width="17.0" height="38" rx="2.5" fill="#ff642e"/>
-      <text class="act-lbl-12 mono-it" x="325.9" y="183.0" font-size="7.4" font-style="italic" fill="#ff7a4a" text-anchor="middle">6</text>
-      <rect class="act-bar-13" x="341" y="194.3" width="17.0" height="31.7" rx="2.5" fill="#ed5d2b"/>
-      <text class="act-lbl-13 mono-it" x="349.5" y="189.3" font-size="7.4" font-style="italic" fill="#a1a1aa" text-anchor="middle">5</text>
 
-  <text x="34" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="#50505b" dominant-baseline="middle">17 DEC</text>
-  <text x="196" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="#50505b" text-anchor="middle" dominant-baseline="middle">24 DEC</text>
+  <text x="34" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="#50505b" dominant-baseline="middle">18 DEC</text>
+  <text x="196" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="#50505b" text-anchor="middle" dominant-baseline="middle">25 DEC</text>
   <text x="358" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="#ff7a4a" text-anchor="end" dominant-baseline="middle">TODAY</text>
 
   <!-- Vertical divider -->
