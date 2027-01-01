@@ -322,7 +322,7 @@
 
   <!-- Left column: GitHub snapshot + V(t) curve -->
   <text x="34" y="50" class="mono" font-size="9" letter-spacing="1.4" fill="#50505b" dominant-baseline="middle">SNAPSHOT</text>
-  <text x="358" y="50" class="mono" font-size="8.2" letter-spacing="0.9" fill="#50505b" text-anchor="end" dominant-baseline="middle">LIVE · 01 JAN</text>
+  <text x="358" y="50" class="mono" font-size="8.2" letter-spacing="0.9" fill="#50505b" text-anchor="end" dominant-baseline="middle">LIVE · 02 JAN</text>
   
       <text x="34" y="68" class="mono-it" font-size="11" font-style="italic" fill="#6e6e7a" dominant-baseline="middle">public repos</text>
       <g class="sm-fade">
