@@ -279,31 +279,31 @@
     .smSub-cur { opacity: 0; animation: smSubMove 14s linear infinite, smSubVis 14s steps(1, end) infinite; }
     @keyframes barGrow0 {
       0%, 10.00% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-      24.00%, 95% { width: 285.4px; }
+      24.00%, 95% { width: 343.3px; }
       99%, 100% { width: 0px; }
     }
     .bar-grow-0 { animation: barGrow0 14s linear infinite; }
     @keyframes barGrow1 {
       0%, 15.00% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-      29.00%, 95% { width: 36.8px; }
+      29.00%, 95% { width: 28.5px; }
       99%, 100% { width: 0px; }
     }
     .bar-grow-1 { animation: barGrow1 14s linear infinite; }
     @keyframes barGrow2 {
       0%, 20.00% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-      34.00%, 95% { width: 25.2px; }
+      34.00%, 95% { width: 5.8px; }
       99%, 100% { width: 0px; }
     }
     .bar-grow-2 { animation: barGrow2 14s linear infinite; }
     @keyframes barGrow3 {
       0%, 25.00% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-      39.00%, 95% { width: 22.8px; }
+      39.00%, 95% { width: 5.0px; }
       99%, 100% { width: 0px; }
     }
     .bar-grow-3 { animation: barGrow3 14s linear infinite; }
     @keyframes barGrow4 {
       0%, 30.00% { width: 0px; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-      44.00%, 95% { width: 15.7px; }
+      44.00%, 95% { width: 4.0px; }
       99%, 100% { width: 0px; }
     }
     .bar-grow-4 { animation: barGrow4 14s linear infinite; }
@@ -326,19 +326,19 @@
   
       <text x="34" y="68" class="mono-it" font-size="11" font-style="italic" fill="#6e6e7a" dominant-baseline="middle">public repos</text>
       <g class="sm-fade">
-        <text x="166" y="68" class="mono-it" font-size="11.4" font-weight="600" font-style="italic" fill="#ff7a4a" dominant-baseline="middle" clip-path="url(#smV0Clip)">5</text>
+        <text x="166" y="68" class="mono-it" font-size="11.4" font-weight="600" font-style="italic" fill="#ff7a4a" dominant-baseline="middle" clip-path="url(#smV0Clip)">4</text>
         <rect class="smV0-cur" x="168.5" y="63.2" width="4.8" height="10.9" rx="1" fill="#ff642e" fill-opacity="0.9"/>
       </g>
       <text x="358" y="68" class="mono-it" font-size="9.2" font-style="italic" fill="#50505b" text-anchor="end" dominant-baseline="middle">indexed</text>
       <text x="34" y="89.5" class="mono-it" font-size="11" font-style="italic" fill="#6e6e7a" dominant-baseline="middle">codebase size</text>
       <g class="sm-fade">
-        <text x="166" y="89.5" class="mono-it" font-size="11.4" font-weight="600" font-style="italic" fill="#f2f2f5" dominant-baseline="middle" clip-path="url(#smV1Clip)">1.71 MB</text>
+        <text x="166" y="89.5" class="mono-it" font-size="11.4" font-weight="600" font-style="italic" fill="#f2f2f5" dominant-baseline="middle" clip-path="url(#smV1Clip)">1.37 MB</text>
         <rect class="smV1-cur" x="168.5" y="84.7" width="4.8" height="10.9" rx="1" fill="#ff642e" fill-opacity="0.9"/>
       </g>
       <text x="358" y="89.5" class="mono-it" font-size="9.2" font-style="italic" fill="#50505b" text-anchor="end" dominant-baseline="middle">all repos</text>
       <text x="34" y="111" class="mono-it" font-size="11" font-style="italic" fill="#6e6e7a" dominant-baseline="middle">stars earned</text>
       <g class="sm-fade">
-        <text x="166" y="111" class="mono-it" font-size="11.4" font-weight="600" font-style="italic" fill="#ff7a4a" dominant-baseline="middle" clip-path="url(#smV2Clip)">5</text>
+        <text x="166" y="111" class="mono-it" font-size="11.4" font-weight="600" font-style="italic" fill="#ff7a4a" dominant-baseline="middle" clip-path="url(#smV2Clip)">4</text>
         <rect class="smV2-cur" x="168.5" y="106.2" width="4.8" height="10.9" rx="1" fill="#ff642e" fill-opacity="0.9"/>
       </g>
       <text x="358" y="111" class="mono-it" font-size="9.2" font-style="italic" fill="#50505b" text-anchor="end" dominant-baseline="middle">github api</text>
@@ -351,7 +351,7 @@
 
   <line x1="34" y1="154" x2="358" y2="154" stroke="#1e1e24" stroke-width="0.7" stroke-opacity="0.8"/>
   <text x="34" y="167" class="mono-it" font-size="8.6" font-style="italic" letter-spacing="0.9" fill="#6e6e7a" dominant-baseline="middle">WORK ACTIVITY · 14D</text>
-  <text x="358" y="167" class="mono-it" font-size="8.4" font-style="italic" letter-spacing="0.6" fill="#ff7a4a" text-anchor="end" dominant-baseline="middle">18 CONTRIBUTIONS</text>
+  <text x="358" y="167" class="mono-it" font-size="8.4" font-style="italic" letter-spacing="0.6" fill="#ff7a4a" text-anchor="end" dominant-baseline="middle">16 CONTRIBUTIONS</text>
 
   <!-- Subtle horizontal gridlines + baseline -->
   <g stroke="#1e1e24" stroke-width="0.6" stroke-dasharray="2 4" stroke-opacity="0.65">
@@ -374,25 +374,25 @@
       
       <rect class="act-bar-5" x="152.1" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
       
-      <rect class="act-bar-6" x="175.7" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      <rect class="act-bar-6" x="175.7" y="213.3" width="17.0" height="12.7" rx="2.5" fill="#b14722"/>
+      <text class="act-lbl-6 mono-it" x="184.2" y="208.3" font-size="7.4" font-style="italic" fill="#a1a1aa" text-anchor="middle">2</text>
+      <rect class="act-bar-7" x="199.3" y="207" width="17.0" height="19" rx="2.5" fill="#c64f25"/>
+      <text class="act-lbl-7 mono-it" x="207.8" y="202.0" font-size="7.4" font-style="italic" fill="#a1a1aa" text-anchor="middle">3</text>
+      <rect class="act-bar-8" x="222.9" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
       
-      <rect class="act-bar-7" x="199.3" y="213.3" width="17.0" height="12.7" rx="2.5" fill="#b14722"/>
-      <text class="act-lbl-7 mono-it" x="207.8" y="208.3" font-size="7.4" font-style="italic" fill="#a1a1aa" text-anchor="middle">2</text>
-      <rect class="act-bar-8" x="222.9" y="194.3" width="17.0" height="31.7" rx="2.5" fill="#ed5d2b"/>
-      <text class="act-lbl-8 mono-it" x="231.4" y="189.3" font-size="7.4" font-style="italic" fill="#a1a1aa" text-anchor="middle">5</text>
-      <rect class="act-bar-9" x="246.5" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
+      <rect class="act-bar-9" x="246.5" y="188" width="17.0" height="38" rx="2.5" fill="#ff642e"/>
+      <text class="act-lbl-9 mono-it" x="255.0" y="183.0" font-size="7.4" font-style="italic" fill="#ff7a4a" text-anchor="middle">6</text>
+      <rect class="act-bar-10" x="270.1" y="194.3" width="17.0" height="31.7" rx="2.5" fill="#ed5d2b"/>
+      <text class="act-lbl-10 mono-it" x="278.6" y="189.3" font-size="7.4" font-style="italic" fill="#a1a1aa" text-anchor="middle">5</text>
+      <rect class="act-bar-11" x="293.8" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
       
-      <rect class="act-bar-10" x="270.1" y="188" width="17.0" height="38" rx="2.5" fill="#ff642e"/>
-      <text class="act-lbl-10 mono-it" x="278.6" y="183.0" font-size="7.4" font-style="italic" fill="#ff7a4a" text-anchor="middle">6</text>
-      <rect class="act-bar-11" x="293.8" y="194.3" width="17.0" height="31.7" rx="2.5" fill="#ed5d2b"/>
-      <text class="act-lbl-11 mono-it" x="302.3" y="189.3" font-size="7.4" font-style="italic" fill="#a1a1aa" text-anchor="middle">5</text>
       <rect class="act-bar-12" x="317.4" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
       
       <rect class="act-bar-13" x="341" y="223.5" width="17.0" height="2.5" rx="1" fill="#23232a"/>
       
 
-  <text x="34" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="#50505b" dominant-baseline="middle">19 DEC</text>
-  <text x="196" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="#50505b" text-anchor="middle" dominant-baseline="middle">26 DEC</text>
+  <text x="34" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="#50505b" dominant-baseline="middle">20 DEC</text>
+  <text x="196" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="#50505b" text-anchor="middle" dominant-baseline="middle">27 DEC</text>
   <text x="358" y="241" class="mono-it" font-size="8.1" font-style="italic" letter-spacing="0.7" fill="#ff7a4a" text-anchor="end" dominant-baseline="middle">TODAY</text>
 
   <!-- Vertical divider -->
@@ -400,7 +400,7 @@
 
   <!-- Right column: Language distribution -->
   <text x="420" y="50" class="mono" font-size="9" letter-spacing="1.4" fill="#50505b" dominant-baseline="middle">LANGUAGE DISTRIBUTION</text>
-  <text x="806" y="50" class="mono" font-size="9" letter-spacing="0.8" fill="#50505b" text-anchor="end" dominant-baseline="middle">1,709,252 B</text>
+  <text x="806" y="50" class="mono" font-size="9" letter-spacing="0.8" fill="#50505b" text-anchor="end" dominant-baseline="middle">1,366,003 B</text>
   <g class="sm-fade">
     <text x="420" y="66" class="mono-it" font-size="10.4" font-style="italic" fill="#6e6e7a" dominant-baseline="middle" clip-path="url(#smSubClip)">Byte-weighted across public repositories</text>
     <rect class="smSub-cur" x="422.5" y="61.6" width="4.4" height="10" rx="1" fill="#ff642e" fill-opacity="0.9"/>
@@ -409,37 +409,37 @@
       <g>
         <circle cx="423.5" cy="90" r="2.7" fill="#ff642e"/>
         <text x="434" y="90.5" class="mono-it" font-size="10.8" font-style="italic" fill="#ff7a4a" dominant-baseline="middle">Python</text>
-        <text x="806" y="90.5" class="mono-it" font-size="10.3" font-style="italic" fill="#ff7a4a" text-anchor="end" dominant-baseline="middle">73.9%</text>
+        <text x="806" y="90.5" class="mono-it" font-size="10.3" font-style="italic" fill="#ff7a4a" text-anchor="end" dominant-baseline="middle">88.9%</text>
         <rect x="420" y="101" width="386" height="4" rx="2" fill="#17171c"/>
-        <rect class="bar-grow-0" x="420" y="101" width="285.4" height="4" rx="2" fill="#ff642e"/>
+        <rect class="bar-grow-0" x="420" y="101" width="343.3" height="4" rx="2" fill="#ff642e"/>
       </g>
       <g>
         <circle cx="423.5" cy="121" r="2.7" fill="#d4d4d8"/>
-        <text x="434" y="121.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">TypeScript</text>
-        <text x="806" y="121.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">9.5%</text>
+        <text x="434" y="121.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">C++</text>
+        <text x="806" y="121.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">7.4%</text>
         <rect x="420" y="132" width="386" height="4" rx="2" fill="#17171c"/>
-        <rect class="bar-grow-1" x="420" y="132" width="36.8" height="4" rx="2" fill="#d4d4d8"/>
+        <rect class="bar-grow-1" x="420" y="132" width="28.5" height="4" rx="2" fill="#d4d4d8"/>
       </g>
       <g>
         <circle cx="423.5" cy="152" r="2.7" fill="#a1a1aa"/>
-        <text x="434" y="152.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">JavaScript</text>
-        <text x="806" y="152.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">6.5%</text>
+        <text x="434" y="152.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">HTML</text>
+        <text x="806" y="152.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">1.5%</text>
         <rect x="420" y="163" width="386" height="4" rx="2" fill="#17171c"/>
-        <rect class="bar-grow-2" x="420" y="163" width="25.2" height="4" rx="2" fill="#a1a1aa"/>
+        <rect class="bar-grow-2" x="420" y="163" width="5.8" height="4" rx="2" fill="#a1a1aa"/>
       </g>
       <g>
         <circle cx="423.5" cy="183" r="2.7" fill="#71717a"/>
-        <text x="434" y="183.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">C++</text>
-        <text x="806" y="183.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">5.9%</text>
+        <text x="434" y="183.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">C#</text>
+        <text x="806" y="183.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">1.3%</text>
         <rect x="420" y="194" width="386" height="4" rx="2" fill="#17171c"/>
-        <rect class="bar-grow-3" x="420" y="194" width="22.8" height="4" rx="2" fill="#71717a"/>
+        <rect class="bar-grow-3" x="420" y="194" width="5.0" height="4" rx="2" fill="#71717a"/>
       </g>
       <g>
         <circle cx="423.5" cy="214" r="2.7" fill="#4a4a55"/>
-        <text x="434" y="214.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">HTML / C# / CSS / C</text>
-        <text x="806" y="214.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">4.1%</text>
+        <text x="434" y="214.5" class="mono-it" font-size="10.8" font-style="italic" fill="#d4d4d8" dominant-baseline="middle">C</text>
+        <text x="806" y="214.5" class="mono-it" font-size="10.3" font-style="italic" fill="#a1a1aa" text-anchor="end" dominant-baseline="middle">0.9%</text>
         <rect x="420" y="225" width="386" height="4" rx="2" fill="#17171c"/>
-        <rect class="bar-grow-4" x="420" y="225" width="15.7" height="4" rx="2" fill="#4a4a55"/>
+        <rect class="bar-grow-4" x="420" y="225" width="4.0" height="4" rx="2" fill="#4a4a55"/>
       </g>
 
 </svg>
